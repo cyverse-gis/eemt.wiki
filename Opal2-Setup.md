@@ -1,0 +1,227 @@
+# Setting up a new Atmosphere / Jetstream VM for SOL
+
+#### Create a new VM on Atmosphere
+
+Select an image with [Centos 6](https://atmo.cyverse.org/application/images/1384).
+
+Start an instance, a "tiny" 1 core or "small" 2 core instance is appropriate.
+
+To bootstrap a new VM:
+
+  - Base OS should be CentOS 6.8
+
+Create two external volumes and attach them to the VM
+
+One of the volumes is to support the Singularity image (~8 GB), the second is a scratch volume (>500 GB) for the outputs from the eemt / sol runs.
+
+### Create new user
+
+create new user `eemt`
+```
+sudo useradd -m -s /bin/bash eemt
+sudo usermod -a -G users eemt
+```
+
+change `eemt` user password
+
+```
+sudo passwd eemt
+```
+
+change the ownership of `/srv` to include eemt
+
+```
+sudo chown -R eemt:eemt /srv
+```
+
+append the `eemt` user's `$HOME/.bashrc`:
+
+```
+echo '## opal2 env settings' >>~/.bashrc
+echo 'export JAVA_HOME=/srv/jdk1.8.0_131' >>~/.bashrc
+echo 'export ANT_HOME=/srv/apache-ant-1.10.1' >>~/.bashrc
+echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.15' >>~/.bashrc
+echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
+echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
+```
+
+# Installing Software
+
+```
+mkdir /srv/software
+cd /srv/software
+```
+
+## Singularity
+
+We are using Singularity to containerize our workflow.
+
+Mats created a [Singularity image](https://github.com/tyson-swetnam/eemt-singularity-dev) with CCTools, as well as GRASS, GDAL, and their numerous dependencies. 
+
+[Install Singularity](http://singularity.lbl.gov/install-linux)
+
+```
+VERSION=2.3
+sudo wget https://github.com/singularityware/singularity/releases/download/$VERSION/singularity-$VERSION.tar.gz
+cd ..
+sudo tar xvf /srv/software/singularity-$VERSION.tar.gz
+cd singularity-$VERSION
+sudo ./configure --prefix=/usr/local
+sudo make
+sudo make install
+```
+
+Mount an external volume to the Atmosphere image
+
+```
+cd /vol_d
+sudo chown -R eemt:eemt /vol_d
+cd mkdir imgs
+```
+
+Download the latest EEMT Singularity image:
+
+```
+wget http://xd-login.opensciencegrid.org/scratch/eemt/singularity/eemt-current.img
+```
+
+Test Singularity installation
+
+```
+singularity exec --home $PWD:/srv --pwd /srv --scratch /var/tmp --scratch /tmp --contain --ipc --pid /vol_d/imgs/eemt-current.img echo "Hello World"
+```
+
+## A web service for the VM (Java JDK, Opal2, Tomcat, Ant)
+
+First, check to see if [Java JDK](https://docs.oracle.com/javase/8/docs/technotes/guides/install/linux_jdk.html) is installed, before installing [Apache Ant](http://xmodulo.com/how-to-install-apache-ant-on-centos.html) and [Apache Tomcat](https://tomcat.apache.org/)
+
+Our [CyVerse Atmosphere Centos v6.8](https://atmo.cyverse.org/application/images/1384) VM already has Java JDK v1.7 installed.
+
+```
+java --version
+```
+
+To update Java JDK (JS v1.7.0_141) to the most current (v1.8.131):
+
+```
+sudo wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u131-b11/d54c1d3a095b4ff2b6607d096fa80163/jdk-8u131-linux-x64.tar.gz
+```
+
+Installing Apache Ant (JS v1.9.6, current v1.10.1)
+
+```
+sudo wget http://www.webhostingreviewjam.com/mirror/apache//ant/binaries/apache-ant-1.10.1-bin.tar.xz
+cd /srv/
+tar xfv /srv/software/apache-ant-1.10.1-bin.tar.xz
+```
+
+Apache Tomcat (JS v6.0.44, current v8.5.15-deployer)
+
+```
+sudo wget http://supergsego.com/apache/tomcat/tomcat-8/v8.5.15/bin/apache-tomcat-8.5.15.tar.gz
+```
+
+```
+sudo wget http://mirrors.sonic.net/apache/tomcat/tomcat-8/v8.5.15/bin/apache-tomcat-8.5.15-deployer.tar.gz 
+```
+
+Opal2
+
+```
+sudo wget https://sourceforge.net/projects/opaltoolkit/files/opal2-core-java/2.5/opal-ws-2.5.tar.gz/download
+```
+
+# Do the following as `eemt`
+  
+Download the `eemt-opal2.git`
+
+```
+cd /srv
+git clone https://github.com/yanliu-chn/eemt-opal2.git
+```
+
+```
+cd /srv/eemt-opal2
+```
+
+```
+./reinstall-opal2.sh
+```
+
+## Do the following as `root`
+
+### Update `git`
+
+```
+sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
+sudo yum install  gcc perl-ExtUtils-MakeMaker
+```
+
+Remove old `git`
+
+```
+sudo yum remove git
+```
+
+Install Newest git
+
+```
+cd /usr/src
+sudo wget https://www.kernel.org/pub/software/scm/git/git-2.9.4.tar.gz
+sudo tar xzf  git-2.9.4.tar.gz
+```
+
+```
+cd git-2.9.4
+sudo make prefix=/usr/local/git all
+sudo make prefix=/usr/local/git install
+```
+
+```
+echo "export PATH=$PATH:/usr/local/git/bin" >> /etc/bashrc
+source /etc/bashrc
+```
+
+Check `git` version
+
+```
+git --version
+```
+
+Log into private repo
+
+```
+cd /srv
+
+git clone https://tyson-swetnam@github.com/tyson-swetnam/sol-vm
+```
+  
+  - Check out this git repo into /srv/sol-vm
+  
+  ```
+  git status
+  ```
+  -  Run the file `bootstrap.sh`
+  
+  ```
+  ./bootstrap.sh
+  ```
+
+### Start Apache Tomcat
+
+```
+cd /srv/apache-tomcat-8.5.15/bin/
+
+./catalina.sh start
+```
+
+### Set Opal2 to the new IP
+
+edit `/srv/eemt-opal2/src/opal2/opal.properties`
+
+change the IP address to the VM: 
+
+```
+PUBLIC_IP=http://$(curl -s https://4.ifcfg.me/):8080
+echo $PUBLIC_IP | sed -i '3s/.*/PUBLIC_IP/' /srv/eemt-opal2/src/opal2/opal.properties 
+```
