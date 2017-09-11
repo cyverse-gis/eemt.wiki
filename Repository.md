@@ -6,9 +6,9 @@ The container can be run as a master or worker from any location. The master con
 
 # [eemt]()
 
-The Main repository of this Github repo holds the code, container documentation, and tutorial for installation and running jobs.
+Main repository holds all code, container documentation, and wiki style tutorials for installation and running jobs on local machines, high performance computing, and cloud.
 
-The repository also contains a wiki with background scientific descriptions and details for the effective energy and mass transfer (eemt) equation (Rasmussen et al. 2015), and the related GRASS r.sun distributed job information.
+Also contains in the wiki a background scientific description with details for the effective energy and mass transfer (eemt) equation ([Rasmussen et al. 2015]()), and the related [GRASS 7.2](https://grass.osgeo.org/) [r.sun](https://grass.osgeo.org/grass72/manuals/r.sun.html) distributed job information.
 
 # [eemt-singularity](eemt-singularity/)
 
