@@ -2,9 +2,9 @@
 
 ## Create a new VM on Atmosphere
 
-On CyVerse Atmosphere, [Centos 6](https://atmo.cyverse.org/application/images/1384) 
+On CyVerse Atmosphere, [Centos 6.8](https://atmo.cyverse.org/application/images/1384) 
 
-On XSEDE Jetstream, [Centos 6.79](https://use.jetstream-cloud.org/application/images/61)
+On XSEDE Jetstream, [Centos 6.9](https://use.jetstream-cloud.org/application/images/61)
 
 Start a "tiny" 1 core or "small" 2 core instance.
 
