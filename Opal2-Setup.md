@@ -1,18 +1,20 @@
-# Setting up a new Atmosphere / Jetstream VM for SOL
+# Setting up a new Atmosphere / Jetstream VM for running Opal2
 
-#### Create a new VM on Atmosphere
+## Create a new VM on Atmosphere
 
-Select an image with [Centos 6](https://atmo.cyverse.org/application/images/1384).
+On CyVerse Atmosphere, [Centos 6](https://atmo.cyverse.org/application/images/1384) 
 
-Start an instance, a "tiny" 1 core or "small" 2 core instance is appropriate.
+On XSEDE Jetstream, [Centos 6.79](https://use.jetstream-cloud.org/application/images/61)
+
+Start a "tiny" 1 core or "small" 2 core instance.
 
 To bootstrap a new VM:
 
   - Base OS should be CentOS 6.8
 
-Create two external volumes and attach them to the VM
+Create two external volumes and attach them to the VM - these are needed to hold the scratch data and results
 
-One of the volumes is to support the Singularity image (~8 GB), the second is a scratch volume (>500 GB) for the outputs from the eemt / sol runs.
+Currently, the largest individual volumes on Atmosphere and Jetstream are 1TB (1024 GB).
 
 ### Create new user
 
@@ -45,20 +47,20 @@ echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
 echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
 ```
 
-# Installing Software
+## Install Software
 
 ```
 mkdir /srv/software
 cd /srv/software
 ```
 
-## Singularity
+### Singularity
 
-We are using Singularity to containerize our workflow.
+Featured images on Atmosphere and Jetstream now have an `EZ` installation feature. See [CyVerse Learning Center](https://cyverse-ez-quickstart.readthedocs-hosted.com/en/latest/#ez-install-singularity) for details.
 
-Mats created a [Singularity image](https://github.com/tyson-swetnam/eemt-singularity-dev) with CCTools, as well as GRASS, GDAL, and their numerous dependencies. 
+Mats created the [Singularity image](https://github.com/cyverse-gis/eemt/eemt-singularity-dev) using the `Singularity` file and a `.makefile` for the numerous dependencies. The container comes with CCTools, as well as GRASS, GDAL built from source. 
 
-[Install Singularity](http://singularity.lbl.gov/install-linux)
+[Singularity install instructions](http://singularity.lbl.gov/install-linux)
 
 ```
 VERSION=2.3
@@ -71,24 +73,26 @@ sudo make
 sudo make install
 ```
 
-Mount an external volume to the Atmosphere image
+Create a directory for the Singularity container
 
 ```
-cd /vol_d
-sudo chown -R eemt:eemt /vol_d
-cd mkdir imgs
+cd /opt
+sudo mkdir singularity_imgs
+# make user `eemt` owner
+sudo chown -R eemt:eemt /opt/singularity_imgs
+cd singularity_imgs
 ```
 
 Download the latest EEMT Singularity image:
 
 ```
-wget http://xd-login.opensciencegrid.org/scratch/eemt/singularity/eemt-current.img
+singularity pull shub://tyson-swetnam/eemt-singularity-dev:master
 ```
 
 Test Singularity installation
 
 ```
-singularity exec --home $PWD:/srv --pwd /srv --scratch /var/tmp --scratch /tmp --contain --ipc --pid /vol_d/imgs/eemt-current.img echo "Hello World"
+singularity exec --home $PWD:/srv --pwd /srv --scratch /var/tmp --scratch /tmp --contain --ipc --pid /vol_d/imgs/eemt-singularity-dev.img echo "Hello World"
 ```
 
 ## A web service for the VM (Java JDK, Opal2, Tomcat, Ant)
@@ -131,7 +135,7 @@ Opal2
 sudo wget https://sourceforge.net/projects/opaltoolkit/files/opal2-core-java/2.5/opal-ws-2.5.tar.gz/download
 ```
 
-# Do the following as `eemt`
+### Do the following as `eemt`
   
 Download the `eemt-opal2.git`
 
