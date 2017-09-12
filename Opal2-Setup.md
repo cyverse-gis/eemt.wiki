@@ -197,7 +197,8 @@ Log into private repo
 ```
 cd /srv
 
-git clone https://tyson-swetnam@github.com/tyson-swetnam/sol-vm
+git clone http://github.com/cyverse-gis/eemt.tig
+
 ```
   
   - Check out this git repo into /srv/sol-vm
