@@ -12,6 +12,21 @@ The workflow was created by researchers at the University of Arizona, and Extend
 
 ###### Figure: Global insolation over 365 days calculated using GRASS r.sun.
 
-This repository consists of (1) a Singularity container build for running jobs on OpenTopography.org, (2) a Singularity container with scripts for creating different EEMT models at varying spatial and temporal scales, and (2) an Opal2 virtual machine deployment script for setting up a master VM for running jobs over OpenTopography. 
+This repository consists of (1) an Opal2 virtual machine deployment script for setting up a master VM for running jobs over OpenTopography, (2) a [Singularity](https://singularity-hub.org/) container for running the [OSGEO](http://www.osgeo.org/) software stack, (3) a solar calculation only with [Makeflow](https://ccl.cse.nd.edu/software/makeflow/), and (4) an EEMT calculation with Makeflow. 
 
+# Contents
+
+## Workflow with Singularity
+
+## Climate Data
+
+## Development Goals
+
+## Opal2 Virtual Machine Setup
+
+## Running the scripts on University of Arizona HPC
+
+## Running the scripts on XSEDE HPC
+
+# License & Acknowledgments
 All of the GIS software used by the scripts are open-source. Most are licensed under the GNU General Public License. 
