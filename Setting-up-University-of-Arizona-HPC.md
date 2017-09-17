@@ -1,24 +1,25 @@
-# UA HPC
+On the [University of Arizona HPC](https://confluence.arizona.edu/display/UAHPC/Training) Singularity is already installed as a `module` which can be loaded at any time. 
 
-On the [University of Arizona HPC](https://confluence.arizona.edu/display/UAHPC/Training) where [Singularity](http://singularity.lbl.gov/) is already installed.
+You need to runr jobs from compute nodes on the HPC, rather than the login node which you land in after using `ssh` to log into the system.
 
-###### Note: *You must be logged into the UA network or VPN to view HPC manual*.
+###### Note: *You must be logged into a VPN to view HPC manual if you off campus*.
 
-1) Log into UA HPC Bastion and select `ocelote`
+1) Log into UA HPC 
 
 ```
 ssh ${USER}@hpc.arizona.edu
 ```
+From the Bastion select `ocelote` or `elgato`
 
 2) Request a worker node (or ten!):
 
-Requests 1 entire node (16 cores) on ElGato:
+Request one node (16 cores) on `elgato`:
 
 ```
 bsub -Is bash
 ```
 
-Requests 1 entire node (28 cores) for two hours on Ocelote:
+Request one node (28 cores), for two hours (28 * 2 hours = 56 cpu time [cput]), on `ocelote`:
 
 ```
  qsub -I -N ${USER}_singularity -m bea -M ${USER}@email.arizona.edu -W group_list=${USER} -q standard -l select=1:ncpus=28:mem=168gb -l cput=56:0:0 -l walltime=2:0:0
@@ -26,40 +27,58 @@ Requests 1 entire node (28 cores) for two hours on Ocelote:
 
 ### Create an `/xdisk/`
 
-Create the `/xdisk` from the login node
+*To create an `/xdisk` you need to be on the HPC's login node*
 
-Make sure that you have enough space on your HPC account for the `eemt.img` Singularity image file (~6.3 Gb). You may need to create an `/xdisk/username/` and place the container in a directory.
+Make sure you have enough space on your HPC account for the singularity image file (~4 Gb). You may need to create an `xdisk/${USER}`.
 
-[Instructions on UA HPC](https://confluence.arizona.edu/display/UAHPC/Using+xdisk)
+[Instructions on UA HPC for creating `xdisk/`](https://confluence.arizona.edu/display/UAHPC/Using+xdisk)
 
-```{bash}
+```
 xdisk -c query
 ```
 
-If there is no allocation space, create a 500 Gb xdisk for 45 days
-
+Create a 500 Gb xdisk for 45 days
 ```
 xdisk -c create -m 500 -d 45
 ```
+## Getting the image from the workflow.
 
-### Copy the singularity image to the HPC system
+We have scripted the `run-master` and `run-worker` shell files to pull the container from `shub://` automatically.
 
 ```
-cd /xdisk/${USER}/
-mkdir imgs
-cd /xdisk/${USER}/imgs
+cd
+mkdir git
+cd git
+git clone https://github.com/cyverse-gis/eemt
 ```
 
-copy the container from `shub://`
+Run the solar radiation container with the example DEM provided in the `example/` folder
+
+```
+cd eemt/sol
+./run-master examples/mcn_10m.tif
+```
+
+## Copying and running the container from Singularity Hub `shub://`
+
+```
+module load singularity
+```
+
+```
+singularity --version
+```
+
+Pull the container from `shub://`
 
 ```
 singularity pull shub://tyson-swetnam/eemt-singularity-dev:master
 ```
 
-Run the container
+Run the container as `shell`
 
 ```
-singularity run shub://tyson-swetnam/eemt-singularity-dev:master
+singularity shell shub://tyson-swetnam/eemt-singularity-dev:master
 ```
 
 Inside the container, set the Python PATH:
@@ -73,10 +92,10 @@ $ export PATH=/opt/eemt/bin:/opt/eemt/grass-7.2.0/bin:$PATH
 For an interactive shell:
 
 ```
-$ singularity shell eemt-singularity-dev.img
+$ singularity shell eemt-singularity-dev-master.img
 ```
 
-Or you can execute commands inside the container directly:
+Execute commands inside the container directly:
 
 ```
 $ singularity exec eemt-singularity-dev.img grass72 --version
