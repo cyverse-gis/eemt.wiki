@@ -1,6 +1,6 @@
-There are multiple sources of 1km (or less) grid climate data. Some data are observational, others are reconstructed. For the EEMT analyses we want to have a choice of which dataset from which to calculate EEMT, as well as to attempt ensemble modelling. 
+There are multiple sources of 1km (or less) grid climate data. Some data are observational, others are reconstructed. For the EEMT analyses we want to have a choice of which dataset from which to calculate EEMT, and eventually ensemble models. 
 
-We will use open data that we can either download on the fly, or hold in scratch.
+We use open data that can be either downloaded on the fly, or held in scratch.
 
 # Cloudiness
 
