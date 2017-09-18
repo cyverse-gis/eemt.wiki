@@ -20,17 +20,19 @@ Currently, we are using [Daymet v3](https://daymet.ornl.gov/).
 
 [PRISM](http://www.prism.oregonstate.edu/)
 
+## NASA NEX
+
+The 30 arc second [Downscaled Climate Projections (NEX-DCP30) dataset](https://cds.nccs.nasa.gov/nex/) report precipitation, maximum, and minimum temperature at ~800m resolution.
+
 # Global
 
 ## NASA NEX
 
-The [NASA NEX](https://nex.nasa.gov/nex/) project hosts several petabytes of spatial data product.
-
-The 30 arc second [Downscaled Climate Projections (NEX-DCP30) dataset](https://cds.nccs.nasa.gov/nex/) report precipitation, maximum, and minimum temperature.
+The [NASA NEX](https://nex.nasa.gov/nex/) project at global resolution is lower than the NEX-DCP30
 
 ## WorldClim
 
-(WorldClim v2](http://worldclim.org/version2) and the associated [Bioclim](http://worldclim.org/bioclim)
+[Fick and Hijmans (2017)](https://www.researchgate.net/profile/Steve_Fick/publication/316999789_WorldClim_2_New_1-km_spatial_resolution_climate_surfaces_for_global_land_areas/links/591d51a30f7e9b642816e563/WorldClim-2-New-1-km-spatial-resolution-climate-surfaces-for-global-land-areas.pdf) report on (WorldClim v2](http://worldclim.org/version2) and the associated [Bioclim](http://worldclim.org/bioclim) archives are available at 30 arc seconds and are averaged from 1970-2000. Variables include monthly precipitation, maximum and minimum temperature, solar radiation, water vapor pressure, and windspeed.
 
 ## Chelsa
 
