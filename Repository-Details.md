@@ -10,11 +10,14 @@ Main repository holds all code, container documentation, and wiki style tutorial
 
 Also contains in the wiki a background scientific description with details for the effective energy and mass transfer (eemt) equation ([Rasmussen et al. 2015]()), and the related [GRASS 7.2](https://grass.osgeo.org/) [r.sun](https://grass.osgeo.org/grass72/manuals/r.sun.html) distributed job information.
 
-# [eemt-singularity](eemt-singularity/)
+# [singularity](singularity/)
 
 This is the repository with the [Singularity]() container for running jobs.
 
-# [eemt-singularity-dev](eemt-singularity-dev/)
+
+# [sol](sol/)
+
+# [eemt](eemt/)
 
 This is the repository with the container for running jobs by hand or on our own local cluster or hpc.
 
