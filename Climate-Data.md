@@ -6,7 +6,7 @@ We will use open data that we can either download on the fly, or hold in scratch
 
 # Cloudiness
 
-[Jetz (2016)](http://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002415) produced global cloudiness layers at a monthly interval from MODIS TERRA and AQUA, the data are hosted by [earthenv.org](http://www.earthenv.org/cloud).
+[Wilson & Jetz (2016)](http://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002415) produced global cloudiness layers at a monthly interval from MODIS TERRA and AQUA, the data are hosted by [earthenv.org](http://www.earthenv.org/cloud).
 
 These data are applied to the solar irradiance models to correct for cloudiness, e.g. a month with 20% cloudiness would result in an approximate 80% total irradiance value.
 
