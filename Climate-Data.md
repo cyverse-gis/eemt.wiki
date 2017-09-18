@@ -57,12 +57,13 @@ The [CMIP](http://cmip-pcmdi.llnl.gov/) uses both hindcasts and forecasts for cl
  The [PMIP3](https://pmip3.lsce.ipsl.fr/) data cover the last 12 kya of the Holocene. 
 
 
-|Source|Spatial|Daily?|Monthly?|Averaged?|Observation Period|T-max|T-max|Precipitation|Vapor Pressure|Albedo|Linke|
-|------|-------|------|--------|---------|------------------|-----|-----|-------------|--------------|------|-----|
-|Daymet|1 km<sup>2</sup>|yes|yes|yes|1980-2016|
-|Prism|800 m<sup>2</sup>|no|yes|yes|1980-2016|
-|WorldClim2|30 arc sec(~1 km<sup>2</sup>)|no|no|yes|1970-2000|
-|NEX|
+|Source|Region|Spatial|Daily?|Monthly?|Averaged?|Observation Period|T-max|T-max|Precipitation|Vapor Pressure|Albedo|Linke|
+|------|------|-------|------|--------|---------|------------------|-----|-----|-------------|--------------|------|-----|
+|Daymet|North America|1 km<sup>2</sup>|yes|yes|yes|1980-2016|
+|Prism|CONUS|800 m<sup>2</sup>|no|yes|yes|1980-2016|
+|WorldClim2|Global|30 arc sec|no|no|yes|1970-2000|
+|NEX-DCP30|CONUS|30 arc sec
+|NEX|Global|
 |Chelsa|30 arc sec|no|no|yes|1979-2013|
 |CMIP|30 - 300 arc sec|
 |PMIP|
