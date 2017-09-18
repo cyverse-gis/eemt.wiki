@@ -36,7 +36,7 @@ The [NASA NEX](https://nex.nasa.gov/nex/) project at global resolution is lower 
 
 ## Chelsa
 
-The [Chelsa Clim](http://chelsa-climate.org/downloads/) data ([Karger et al. 2017](https://www.nature.com/articles/sdata2017122) include global monthly averaged climate data (precipitation, maximum and minimum temperature.
+The [Chelsa Clim](http://chelsa-climate.org/downloads/) data ([Karger et al. 2017](https://www.nature.com/articles/sdata2017122)) include global monthly averaged climate data (precipitation, maximum and minimum temperature).
 
 Chelsa are also preparing to host their own downscaled PMIP3 data.
 
@@ -66,8 +66,3 @@ The [CMIP](http://cmip-pcmdi.llnl.gov/) uses both hindcasts and forecasts for cl
 |Chelsa|30 arc sec|no|no|yes|1979-2013|
 |CMIP|30 - 300 arc sec|
 |PMIP|
-
-## Cloudiness
-
-EarthEnv MODIS derived monthly cloudiness layer (Wilson and Jetz 2016)
-  
