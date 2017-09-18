@@ -1,12 +1,6 @@
-# Background
-
-We ported the original HPC workflow into a containerized framework which uses [Singularity](http://singularity.lbl.gov/).
-
-The container can be run as a master or worker from any location. The master container 'listens' for a report of availability from a worker container before starting a job.
-
 # [eemt]()
 
-Main repository holds all code, container documentation, and wiki style tutorials for installation and running jobs on local machines, high performance computing, and cloud.
+Central repository holds code, container documentation, and wiki style tutorials for installation and running jobs on local machines, high performance computing, and cloud.
 
 Also contains in the wiki a background scientific description with details for the effective energy and mass transfer (eemt) equation ([Rasmussen et al. 2015]()), and the related [GRASS 7.2](https://grass.osgeo.org/) [r.sun](https://grass.osgeo.org/grass72/manuals/r.sun.html) distributed job information.
 
@@ -16,6 +10,8 @@ This is the repository with the [Singularity]() container for running jobs.
 
 
 # [sol](sol/)
+
+Contains the workflow for calculating solar irradiance and hours/day from `r.sun`.
 
 # [eemt](eemt/)
 
