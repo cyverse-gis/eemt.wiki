@@ -37,7 +37,7 @@ Data:
 
 Steps: 
 
-   -[ ] rename files to same conventional naming format
+   - [ ] rename files to same conventional naming format
    * add flag to EEMT workflow to allow user to select which climate variable they want
    * (OpenTopography) add error messaging if the user selects a climate dataset which is outside of their DEM
       * Provide OT with shape files so their system can check the DEM coordinates via their pages.
