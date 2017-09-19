@@ -4,6 +4,10 @@ Central repository holds code, container documentation, and wiki style tutorials
 
 Also contains in the wiki a background scientific description with details for the effective energy and mass transfer (eemt) equation ([Rasmussen et al. 2015]()), and the related [GRASS 7.2](https://grass.osgeo.org/) [r.sun](https://grass.osgeo.org/grass72/manuals/r.sun.html) distributed job information.
 
+# [provisioning](provisioning/)
+
+This is the repository with the `.cron` jobs.
+
 # [singularity](singularity/)
 
 This is the repository with the [Singularity]() container for running jobs.
