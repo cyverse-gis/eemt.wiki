@@ -230,3 +230,11 @@ change the IP address to the VM:
 PUBLIC_IP=http://$(curl -s https://4.ifcfg.me/):8080
 echo $PUBLIC_IP | sed -i '3s/.*/PUBLIC_IP/' /srv/eemt-opal2/src/opal2/opal.properties 
 ```
+
+## Deleting old jobs after a designated period of time 
+
+Create a file called `tmpwatch` in the `/etc/cron.d/` directory
+
+```
+0 3 * * *  root  tmpwatch 168 /vol_b/eemtws-jobs/ >/dev/null 2>&1
+```
