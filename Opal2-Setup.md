@@ -197,7 +197,7 @@ Log into private repo
 ```
 cd /srv
 
-git clone http://github.com/cyverse-gis/eemt.tig
+git clone http://github.com/cyverse-gis/eemt.git
 
 ```
   
