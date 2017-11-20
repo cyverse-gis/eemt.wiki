@@ -2,8 +2,7 @@
 
 - [x] Finish the Opal2 virtual machine for managing `r.sun` jobs "sol" on OpenTopography at SDSC Comet.
 
-   - [ ] Establish a way OT can transition the tool to Gordon (their dedicated allocation space).
-      - [ ] Contact Vishu
+   - [x] Establish a way OT can transition the tool to their dedicated allocation space.
 
 - [x] Stand up an Opal2 virtual machine on Jetstream (with a clone on CyVerse Atmosphere) for user specified DEMs managing `r.sun` jobs on University of Arizona Ocelote HPC.
 
@@ -17,7 +16,7 @@
    - [x] includes build instructions
    - [x] includes deployment instructions
 
-- [ ] Secure .html page for running scripts (rather than Opal2 Dashboard).
+- [x] Secure .html page for running scripts (rather than Opal2 Dashboard).
 
 # Tyson's priority list
 
@@ -44,9 +43,9 @@ Steps:
 
 - [ ] Add [SoDa-Pro](http://www.soda-pro.com/web-services/atmosphere/esra-linke-turbidity-factor/more-info) Linke Turbidity (or MODIS Albedo) layers to `r.sun` workflow.
 
-   * GRASS r.sun has default Linke turbidity values, which can be replaced with a Linke turbidity raster for any location and month. 
+   * GRASS `r.sun.mp` has default Linke turbidity values, which can be replaced with a Linke turbidity raster for any location and month. 
 
-- [ ] Add real Albedo layers t `r.sun` workflow.
+- [ ] Add real Albedo layers t `r.sun.mp` workflow.
 
 - [ ] Add Cloudiness factor to EEMT
 
@@ -54,10 +53,10 @@ Steps:
 
 - [ ] Document all steps in in new CyVerse-GIS repository.
 
-- [ ] Deploy a high resolution time step version of `r.sun` which saves the individual time steps 
+- [ ] Deploy a high resolution time step version of `r.sun.mp` which saves the individual time steps 
 
-   * accomplished by changing the `r.sun` run-master workflow to user GRASS 7's [`r.sun.hourly`](https://grass.osgeo.org/grass72/manuals/addons/r.sun.hourly.html) function 
+   * accomplished by changing the `r.sun.mp` run-master workflow to user GRASS 7's [`r.sun.hourly`](https://grass.osgeo.org/grass72/manuals/addons/r.sun.hourly.html) function 
 
-- [ ] Deploy a version of `r.sun` which uses different solar constants and accounts for Earth precession and obliquity during the Pleistocene / Holocene period.
+- [ ] Deploy a version of `r.sun.mp` which uses different solar constants and accounts for Earth precession and obliquity during the Pleistocene / Holocene period.
 
-   * accomplished by changing the constant in the r.sun calculation 
+   * accomplished by changing the constant in the `r.sun.mp` calculation 
