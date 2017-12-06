@@ -28,12 +28,13 @@ change `eemt` user password
 
 ```
 sudo passwd eemt
+su eemt
 ```
 
 change the ownership of `/srv` to include eemt
 
 ```
-sudo chown -R eemt:eemt /srv
+sudo chown eemt:root /srv -R
 ```
 
 append the `eemt` user's `$HOME/.bashrc`:
@@ -63,7 +64,7 @@ Mats created the [Singularity image](https://github.com/cyverse-gis/eemt/eemt-si
 [Singularity install instructions](http://singularity.lbl.gov/install-linux)
 
 ```
-VERSION=2.3
+VERSION=2.3.2
 sudo wget https://github.com/singularityware/singularity/releases/download/$VERSION/singularity-$VERSION.tar.gz
 cd ..
 sudo tar xvf /srv/software/singularity-$VERSION.tar.gz
