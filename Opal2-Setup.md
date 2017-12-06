@@ -22,6 +22,7 @@ Create user (Centos)
 
 ```
 sudo useradd -m -s /bin/bash eemt
+
 sudo usermod -aG users eemt
 ```
 
@@ -31,13 +32,6 @@ change `eemt` user password
 sudo passwd eemt
 su eemt
 ```
-
-Add `eemt` user to the sudoer group
-
-```
-sudo usermod -aG wheel eemt
-```
-
 ### Install Software 
 
 Change the ownership of `/srv` and `/opt` to `eemt:root` 
