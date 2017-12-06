@@ -16,12 +16,13 @@ Create two external volumes and attach them to the VM - these are needed to hold
 
 Currently, the largest individual volumes on Atmosphere and Jetstream are 1TB (1024 GB).
 
-### Create new user
+### Create `eemt` username
 
-create new user `eemt`
+Create user (Centos)
+
 ```
 sudo useradd -m -s /bin/bash eemt
-sudo usermod -a -G users eemt
+sudo usermod -aG users eemt
 ```
 
 change `eemt` user password
@@ -31,31 +32,26 @@ sudo passwd eemt
 su eemt
 ```
 
-change the ownership of `/srv` to include eemt
+Add `eemt` user to the sudoer group
+
+```
+sudo usermod -aG wheel eemt
+```
+
+### Install Software 
+
+Change the ownership of `/srv` and `/opt` to `eemt:root` 
 
 ```
 sudo chown eemt:root /srv -R
+sudo chown eemt:root /opt -R
 ```
-
-append the `eemt` user's `$HOME/.bashrc`:
-
-```
-echo '## opal2 env settings' >>~/.bashrc
-echo 'export JAVA_HOME=/srv/jdk1.8.0_131' >>~/.bashrc
-echo 'export ANT_HOME=/srv/apache-ant-1.10.1' >>~/.bashrc
-echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.15' >>~/.bashrc
-echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
-echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
-```
-
-## Install Software
-
 ```
 mkdir /srv/software
 cd /srv/software
 ```
 
-### Singularity
+### Install Singularity
 
 Featured images on Atmosphere and Jetstream now have an `EZ` installation feature. See [CyVerse Learning Center](https://cyverse-ez-quickstart.readthedocs-hosted.com/en/latest/#ez-install-singularity) for details.
 
@@ -79,8 +75,11 @@ Create a directory for the Singularity container
 ```
 cd /opt
 sudo mkdir singularity_imgs
+
 # make user `eemt` owner
+
 sudo chown -R eemt:eemt /opt/singularity_imgs
+
 cd singularity_imgs
 ```
 
@@ -151,6 +150,17 @@ cd /srv/eemt-opal2
 
 ```
 ./reinstall-opal2.sh
+```
+
+append the `eemt` user's `$HOME/.bashrc` file:
+
+```
+echo '## opal2 env settings' >>~/.bashrc
+echo 'export JAVA_HOME=/srv/jdk1.8.0_131' >>~/.bashrc
+echo 'export ANT_HOME=/srv/apache-ant-1.10.1' >>~/.bashrc
+echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.15' >>~/.bashrc
+echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
+echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
 ```
 
 ## Do the following as `root`
