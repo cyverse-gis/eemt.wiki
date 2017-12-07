@@ -62,6 +62,7 @@ cd singularity-$VERSION
 sudo ./configure --prefix=/usr/local
 sudo make
 sudo make install
+
 ```
 
 Create a directory for the Singularity container
@@ -69,11 +70,6 @@ Create a directory for the Singularity container
 ```
 cd /opt
 sudo mkdir singularity_imgs
-
-# make user `eemt` owner
-
-sudo chown -R eemt:eemt /opt/singularity_imgs
-
 cd singularity_imgs
 ```
 
@@ -108,25 +104,30 @@ sudo wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%
 Installing Apache Ant (JS v1.9.6, current v1.10.1)
 
 ```
-sudo wget http://www.webhostingreviewjam.com/mirror/apache//ant/binaries/apache-ant-1.10.1-bin.tar.xz
-cd /srv/
+sudo wget http://mirrors.sonic.net/apache//ant/binaries/apache-ant-1.10.1-bin.tar.xz
+cd /srv
 tar xfv /srv/software/apache-ant-1.10.1-bin.tar.xz
 ```
 
 Apache Tomcat (JS v6.0.44, current v8.5.15-deployer)
 
 ```
-sudo wget http://supergsego.com/apache/tomcat/tomcat-8/v8.5.15/bin/apache-tomcat-8.5.15.tar.gz
+cd /srv/software
+sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.15/bin/apache-tomcat-8.5.15.tar.gz
+tar xvzf apache-tomcat-8.5.15.tar.gz
 ```
 
 ```
-sudo wget http://mirrors.sonic.net/apache/tomcat/tomcat-8/v8.5.15/bin/apache-tomcat-8.5.15-deployer.tar.gz 
+cd /srv/software
+sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.15/bin/apache-tomcat-8.5.15-deployer.tar.gz
+tar xvzf apache-tomcat-8.5.15-deployer.tar.gz
 ```
 
 Opal2
 
 ```
-sudo wget https://sourceforge.net/projects/opaltoolkit/files/opal2-core-java/2.5/opal-ws-2.5.tar.gz/download
+cd /srv
+sudo wget https://sourceforge.net/projects/opaltoolkit/files/opal2-core-java/2.5/opal-ws-2.5.tar.gz
 ```
 
 ### Do the following as `eemt`
