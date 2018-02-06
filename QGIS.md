@@ -29,3 +29,8 @@ for layer in layers:
                            extent,
                            layer.crs())
 ```
+
+## ImageJ
+
+ImageJ can handle large images, and [create animations](http://imagej.net/Save_as_animated_gif) from an image stack.
+
