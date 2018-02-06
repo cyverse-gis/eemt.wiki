@@ -1,0 +1,31 @@
+# Rendering output data
+
+I wanted to create an animation of the outputs from the daily data.
+
+In QGIS I loaded all of the `/global/daily/` 1-365 rasters.
+
+I changed the color ramp to a pseudo-color shade. 
+
+I then copied the style for the first raster and pasted them to the other 364 days.
+
+Next, I opened the Python Console and used the code for [batch saving all rasters in a project](https://gis.stackexchange.com/questions/243397/batch-saving-multiple-layers-on-qgis)
+
+```
+myDir = '/vol_c/rendered/'
+layers = iface.legendInterface().layers()
+pipe = QgsRasterPipe()
+for layer in layers:
+   extent = layer.extent()
+   width, height = layer.width(), layer.height()
+   renderer = layer.renderer()
+   provider=layer.dataProvider()
+   crs = layer.crs().toWkt() 
+   pipe.set(provider.clone())
+   pipe.set(renderer.clone())
+   file_writer = QgsRasterFileWriter(myDir + layer.name() + ".tif")
+   file_writer.writeRaster(pipe,
+                           width,
+                           height,
+                           extent,
+                           layer.crs())
+```
