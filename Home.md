@@ -18,9 +18,15 @@ This repository consists of (1) an Opal2 virtual machine deployment script for s
 
 ## Workflow with Singularity
 
+Download the Singularity container
+
 ## Climate Data
 
+Climate data are available from numerous groups, e.g. [Daymet, WorldClim, Chelsa](https://github.com/cyverse-gis/eemt/wiki/Climate-Data)
+
 ## Development Goals
+
+Host Singularity container on Singularity-Hub for reuse. 
 
 ## Opal2 Virtual Machine Setup
 
