@@ -12,9 +12,8 @@ The student's called their solar radiation project Sol, and we continue to use t
 
 ## EEMT
 
-Effective Energy and Mass Transfer (EEMT) is a representation of environmental energy and mass transfer doing work on the Earth's 'critical zone'. To learn more about the critical zone, visit the [NSF Critical Zone Observatories](http://criticalzone.org/national/).
-
-EEMT was reported in [Rasmussen et al. (2015)(https://www.researchgate.net/profile/Craig_Rasmussen/publication/276350418_Quantifying_Topographic_and_Vegetation_Effects_on_the_Transfer_of_Energy_and_Mass_to_the_Critical_Zone/links/5584588c08ae71f6ba8c4649.pdf).
+Effective Energy and Mass Transfer (EEMT) [Rasmussen et al. (2015)](https://www.researchgate.net/profile/Craig_Rasmussen/publication/276350418_Quantifying_Topographic_and_Vegetation_Effects_on_the_Transfer_of_Energy_and_Mass_to_the_Critical_Zone/links/5584588c08ae71f6ba8c4649.pdf)
+is a representation of environmental energy and mass transfer doing work on the Earth's 'critical zone'. To learn more about the critical zone, visit the [NSF Critical Zone Observatories](http://criticalzone.org/national/).
 
 [![Santa Ritas Global Insolation](https://i.ytimg.com/vi/BKCPsZBsytk/hqdefault.jpg)](https://youtu.be/BKCPsZBsytk "Santa Ritas Global Insolation")
 
