@@ -37,7 +37,7 @@ git clone https://cyverse-gis/eemt
 Start the master:
 
 ```
-./eemt/sol/run-master examples/mcn_10m.tif
+./eemt/sol/run-master eemt/sol/examples/mcn_10m.tif
 ```
 
 Start the worker:
