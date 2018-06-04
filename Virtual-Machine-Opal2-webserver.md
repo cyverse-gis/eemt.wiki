@@ -1,4 +1,6 @@
-# Setting up a new Atmosphere / Jetstream VM for running Opal2
+# Set up an Atmosphere / Jetstream VM running Opal2
+
+You can set up a VM as a running master, as well as an [Opal-Toolkit](https://github.com/OpenTopography/Opal-Toolkit). We use Opal2 because that is what OpenTopography.org runs 
 
 ## Create a new VM on Atmosphere
 
