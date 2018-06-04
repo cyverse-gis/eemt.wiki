@@ -8,7 +8,7 @@ The newest workflow has been ported from only HPC to now run on local machines, 
 
 ## Sol
 
-The student's called their solar radiation project Sol, and we continue to use that naming scheme here. The Sol program runs 
+The student's called their solar radiation project Sol, and we continue to use that naming scheme here. The Sol program calculates daily and monthly global irradiation and hours of sun.
 
 ## EEMT
 
