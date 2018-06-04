@@ -1,3 +1,11 @@
+# Singularity
+
+You can run QGIS and GRASS from the Singularity container
+
+```
+singularity exec shub://tyson-swetnam/osgeo-singularity qgis
+```
+
 # Rendering output data
 
 I wanted to create an animation of the outputs from the daily data.
