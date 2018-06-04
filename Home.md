@@ -72,7 +72,23 @@ Climate data are available from numerous groups, e.g. [Daymet, WorldClim, Chelsa
 
 ## Opal2 Virtual Machine Setup
 
+[Instructions](../wiki/Opal2-Setup)
+
 ## Running the scripts on University of Arizona HPC
+
+[UA HPC Documentation](https://docs.hpc.arizona.edu/display/UAHPC/HPC+Documentation)
+
+```
+ssh <username>@login.hpc.arizona.edu
+```
+
+Select a machine (`ocelote` or `elgato`)
+
+Start a PBS batch script
+
+```
+
+```
 
 ## Running the scripts on XSEDE HPC
 
