@@ -2,7 +2,7 @@
 
 This workflow tool was originally developed by students of the [Applied Concepts in Cyberinfrastructure (ACIC)](https://pods.iplantcollaborative.org/wiki/display/ACIC/Input+from+End+User+%28Customer%29+for+product) in 2014 at the University of Arizona. The semester long project resulted in a parallel workflow tool run on the University's high performance computing (HPC) system. 
 
-The project then received a Extreme Science and Engineering Discovery Environment ([XSEDE](https://www.xsede.org/)) Extended Collaborative Support (ECS) start-up allocation. That workflow was described in [Swetnam et al. (2016)](http://dl.acm.org/citation.cfm?id=2949573). That was followed by an XSEDE-ECS research allocation, which has been deployed on [OpenTopography.org](https://opentopography.org). 
+The project then received an Extreme Science and Engineering Discovery Environment ([XSEDE](https://www.xsede.org/)) Extended Collaborative Support (ECS) start-up allocation. That workflow was described in [Swetnam et al. (2016)](http://dl.acm.org/citation.cfm?id=2949573). That was followed by an XSEDE-ECS research allocation, which has been deployed on [OpenTopography.org](https://opentopography.org). 
 
 The newest workflow has been ported from only HPC to now run on local machines, cloud, or OSG-HTC using [Singularity](http://singularity.lbl.gov/).
 
