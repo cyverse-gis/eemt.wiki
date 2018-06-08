@@ -1,6 +1,6 @@
 On the [University of Arizona HPC](https://confluence.arizona.edu/display/UAHPC/Training) Singularity is already installed as a `module` which can be loaded at any time. 
 
-You need to runr jobs from compute nodes on the HPC, rather than the login node which you land in after using `ssh` to log into the system.
+Jobs are run from compute nodes on the HPC, rather than the head node in which you land after using `ssh`.
 
 ###### Note: *You must be logged into a VPN to view HPC manual if you off campus*.
 
@@ -11,25 +11,25 @@ ssh ${USER}@hpc.arizona.edu
 ```
 From the Bastion select `ocelote` or `elgato`
 
-2) Request a worker node (or ten!):
+2) Requesting a node:
 
-Request one node (16 cores) on `elgato`:
+One node (16 cores) on `elgato`:
 
 ```
 bsub -Is bash
 ```
 
-Request one node (28 cores), for two hours (28 * 2 hours = 56 cpu time [cput]), on `ocelote`:
+One node (28 cores)  on `ocelote`, for two hours (28 * 2 hours = 56 cpu time [cput]):
 
 ```
  qsub -I -N ${USER}_singularity -m bea -M ${USER}@email.arizona.edu -W group_list=${USER} -q standard -l select=1:ncpus=28:mem=168gb -l cput=56:0:0 -l walltime=2:0:0
 ```
 
-### Create an `/xdisk/`
+### Creating an `/xdisk/`
 
-*To create an `/xdisk` you need to be on the HPC's login node*
+*Note: To create an `/xdisk` you need to be on the HPC's login node*
 
-Make sure you have enough space on your HPC account for the singularity image file (~4 Gb). You may need to create an `xdisk/${USER}`.
+Make sure you have enough space for the singularity image (~4 Gb). You may need to create an `xdisk/${USER}`.
 
 [Instructions on UA HPC for creating `xdisk/`](https://confluence.arizona.edu/display/UAHPC/Using+xdisk)
 
