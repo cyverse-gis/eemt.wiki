@@ -67,7 +67,7 @@ singularity exec shub://tyson-swetnam/osgeo-singularity qgis
 
 ## Climate Data
 
-Climate data are available from numerous groups, e.g. [Daymet, WorldClim, Chelsa](https://github.com/cyverse-gis/eemt/wiki/Climate-Data)
+Climate data are available from numerous organizations, e.g. [Daymet, WorldClim, Chelsa](https://github.com/cyverse-gis/eemt/wiki/Climate-Data). These data are used in the EEMT calculation.
 
 ## Opal2 Virtual Machine Setup
 
