@@ -4,7 +4,7 @@ This workflow tool was originally developed by students of the [Applied Concepts
 
 The project then received an Extreme Science and Engineering Discovery Environment ([XSEDE](https://www.xsede.org/)) Extended Collaborative Support (ECS) start-up allocation. The results of that effort were described in [Swetnam et al. (2016)](http://dl.acm.org/citation.cfm?id=2949573). The start-up allocation was followed by a research allocation on [SDSC Comet](http://www.sdsc.edu/support/user_guides/comet.html) and the [Open Science Grid](http://opensciencegrid.org/). A publically available tool using the workflow is deployed on [OpenTopography.org](https://opentopography.org). 
 
-The newest workflow has been containerized and can now be run on local machines (laptops, desktops, clusters), cloud, or HPC/HTC using [Singularity](http://singularity.lbl.gov/).
+The workflow is containerized and can be run on local machines (laptops, desktops, clusters), cloud, or HPC/HTC using [Singularity](http://singularity.lbl.gov/).
 
 ## Sol
 
