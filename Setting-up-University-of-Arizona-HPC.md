@@ -27,7 +27,7 @@ One node (28 cores)  on `ocelote`, for two hours (28 * 2 hours = 56 cpu time [cp
 
 ### Creating an `/xdisk/`
 
-*Note: To create an `/xdisk` you need to be on the HPC's login node*
+###### Note: *To create an `/xdisk` you need to be on the HPC's login node*
 
 Make sure you have enough space for the singularity image (~4 Gb). You may need to create an `xdisk/${USER}`.
 
@@ -84,7 +84,7 @@ singularity shell shub://tyson-swetnam/eemt-singularity-dev:master
 Inside the container, set the Python PATH:
 
 ```
-$ export PATH=/opt/eemt/bin:/opt/eemt/grass-7.2.0/bin:$PATH
+$ export PATH=/opt/eemt/bin:/opt/eemt/grass-7.4.0/bin:$PATH
 ```
 
 ## Run Singularity
