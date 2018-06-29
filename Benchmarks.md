@@ -24,5 +24,5 @@ Sol workflow with Makeflow for 365 daily rasters.
 |CyVerse Atmo|16|27|0.5||
 |Jetstream|44|27|0.5||
 
-|OSG|50-60|4|27|0.5|179|
+|OSG|40-80|4|27|0.5|179-274|
 |
