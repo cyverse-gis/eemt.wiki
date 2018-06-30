@@ -227,6 +227,14 @@ cd /srv/apache-tomcat-8.5.15/bin/
 
 ./catalina.sh start
 ```
+### Add EEMT services
+
+To add the EEMT workflows to Opal2:
+
+```
+cd /srv/eemt-opal2
+./eemtws.sh install
+```
 
 ### Set Opal2 to the new IP
 
