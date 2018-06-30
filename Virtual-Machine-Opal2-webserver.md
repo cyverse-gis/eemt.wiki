@@ -246,3 +246,11 @@ Create a file called `tmpwatch` in the `/etc/cron.d/` directory
 ```
 0 3 * * *  root  tmpwatch 168 /vol_b/eemtws-jobs/ >/dev/null 2>&1
 ```
+
+## Restarting Apache 
+If you have to reboot the VM, you'll need to restart Apache
+
+```
+cd /srv/apache-tomcat-6.0.44/
+./startup.sh
+```
