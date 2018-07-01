@@ -18,29 +18,29 @@ Create two external volumes and attach them to the VM - these are needed to hold
 
 Currently, the largest individual volumes on Atmosphere and Jetstream are 1TB (1024 GB).
 
-### Create `eemt` username
+### Create `admin` username
 
 Create user (Centos)
 
 ```
-sudo useradd -m -s /bin/bash eemt
+sudo useradd -m -s /bin/bash <newadmin>
 
-sudo usermod -aG users eemt
+sudo usermod -aG users <newadmin>
 ```
 
-change `eemt` user password
+change `<newadmin>` user password
 
 ```
-sudo passwd eemt
-su eemt
+sudo passwd <newadmin>
+su <newadmin>
 ```
 ### Install Software 
 
-Change the ownership of `/srv` and `/opt` to `eemt:root` 
+Change the ownership of `/srv` and `/opt` to `<newadmin>:root` 
 
 ```
-sudo chown eemt:root /srv -R
-sudo chown eemt:root /opt -R
+sudo chown <newadmin>:root /srv -R
+sudo chown <newadmin>:root /opt -R
 ```
 ```
 mkdir /srv/software
@@ -75,10 +75,10 @@ sudo mkdir singularity_imgs
 cd singularity_imgs
 ```
 
-Download the latest EEMT Singularity image:
+Download the latest OSGEO Singularity image:
 
 ```
-singularity pull shub://tyson-swetnam/eemt-singularity-dev:master
+singularity pull shub://tyson-swetnam/osgeo-singularity-dev:master
 ```
 
 Test Singularity installation
@@ -149,7 +149,7 @@ cd /srv/eemt-opal2
 ./reinstall-opal2.sh
 ```
 
-append the `eemt` user's `$HOME/.bashrc` file:
+append the `<newadmin>` user's `$HOME/.bashrc` file:
 
 ```
 echo '## opal2 env settings' >>~/.bashrc
