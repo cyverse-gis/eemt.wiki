@@ -78,13 +78,13 @@ cd singularity_imgs
 Download the latest OSGEO Singularity image:
 
 ```
-singularity pull shub://tyson-swetnam/osgeo-singularity-dev:master
+singularity pull shub://tyson-swetnam/osgeo-singularity:master
 ```
 
 Test Singularity installation
 
 ```
-singularity exec --home $PWD:/srv --pwd /srv --scratch /var/tmp --scratch /tmp --contain --ipc --pid /vol_d/imgs/eemt-singularity-dev.img echo "Hello World"
+singularity exec --home $PWD:/srv --pwd /srv --contain --ipc --pid /vol_d/imgs/osgeo-singularity.img echo "Hello World"
 ```
 
 ## A web service for the VM (Java JDK, Opal2, Tomcat, Ant)
