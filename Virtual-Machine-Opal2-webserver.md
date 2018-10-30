@@ -138,7 +138,7 @@ Download the `eemt-opal2.git`
 
 ```
 cd /srv
-git clone https://github.com/yanliu-chn/eemt-opal2.git
+git clone https://github.com/tyson-swetnam/eemt-opal2.git
 ```
 
 ```
