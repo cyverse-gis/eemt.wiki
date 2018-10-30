@@ -238,7 +238,11 @@ cd /srv/eemt-opal2
 
 ### Set Opal2 to the new IP
 
+Make sure to update the `opal.properties`:
+
 edit `/srv/eemt-opal2/src/opal2/opal.properties`
+
+edit `apache-tomcat-6.0.44/webapps/opal2/WEB-INF/classes/opal.properties`
 
 change the IP address to the VM: 
 
