@@ -1,26 +1,26 @@
-# Set up an Atmosphere / Jetstream VM running Opal2
+# Set up an Atmosphere / Jetstream VM running Opal2 to link to OpenTopography
 
-You can set up a VM as a running master, as well as an [Opal-Toolkit](https://github.com/OpenTopography/Opal-Toolkit). We use Opal2 because that is what OpenTopography.org runs 
+We are going to launch a small (one core) VM, with a large `/scratch` space, to serve as a master for jobs. 
 
-## Create a new VM on Atmosphere
+We use Singularity to run the container, as well as an [Opal-Toolkit](https://github.com/OpenTopography/Opal-Toolkit), which coordinates the jobs from OpenTopography.
+
+## Create a new VM on CyVerse Atmosphere or XSEDE Jetstream
 
 On CyVerse Atmosphere, [Centos 6.8](https://atmo.cyverse.org/application/images/1384) 
 
 On XSEDE Jetstream, [Centos 6.9](https://use.jetstream-cloud.org/application/images/61)
 
-Start a "tiny" 1 core or "small" 2 core instance.
+Select an instance size of "tiny" 1-core or "small" 2-core instance.
 
-To bootstrap a new VM:
+Create two large volumes (1-4 TB) and mount the volumes to the running instance. 
 
-  - Base OS should be CentOS 6.8
+Bootstrap a new VM:
 
-Create two external volumes and attach them to the VM - these are needed to hold the scratch data and results
-
-Currently, the largest individual volumes on Atmosphere and Jetstream are 1TB (1024 GB).
+  - Base OS should be CentOS 6.8 or CentOS 7.4
 
 ### Create `admin` username
 
-Create user (Centos)
+Use a unique name for your new `admin` account
 
 ```
 sudo useradd -m -s /bin/bash <newadmin>
@@ -47,27 +47,42 @@ mkdir /srv/software
 cd /srv/software
 ```
 
+Git clone this repository to the space
+
+```
+cd /srv/software
+git clone https://github.com/cyverse-gis/eemt
+```
+
 ### Install Singularity
 
 Featured images on Atmosphere and Jetstream now have an `EZ` installation feature. See [CyVerse Learning Center](https://cyverse-ez-quickstart.readthedocs-hosted.com/en/latest/#ez-install-singularity) for details.
 
+To install Singularity type:
+
+```
+ezs
+```
+
+Alternately, you can install Singularity yourself. [Singularity 2.6 install instructions]([Singularity install instructions](http://singularity.lbl.gov/install-linux))
+
 Mats created the [Singularity image](https://github.com/cyverse-gis/eemt/eemt-singularity-dev) using the `Singularity` file and a `.makefile` for the numerous dependencies. The container comes with CCTools, as well as GRASS, GDAL built from source. 
 
-[Singularity install instructions](http://singularity.lbl.gov/install-linux)
+To build from source: 
 
 ```
-VERSION=2.3.2
-sudo wget https://github.com/singularityware/singularity/releases/download/$VERSION/singularity-$VERSION.tar.gz
-cd ..
-sudo tar xvf /srv/software/singularity-$VERSION.tar.gz
-cd singularity-$VERSION
-sudo ./configure --prefix=/usr/local
-sudo make
+cd /opt
+git clone https://github.com/sylabs/singularity.git
+cd singularity
+git fetch --all
+git checkout 2.6.0
+./autogen.sh
+./configure --prefix=/usr/local
+make
 sudo make install
-
 ```
 
-Create a directory for the Singularity container
+Create a directory for our Singularity image
 
 ```
 cd /opt
@@ -75,16 +90,23 @@ sudo mkdir singularity_imgs
 cd singularity_imgs
 ```
 
-Download the latest OSGEO Singularity image:
+Download the latest Singularity image:
 
 ```
 singularity pull shub://tyson-swetnam/osgeo-singularity:master
 ```
 
-Test Singularity installation
+Build the Singularity container yourself:
 
 ```
-singularity exec --home $PWD:/srv --pwd /srv --contain --ipc --pid /vol_d/imgs/osgeo-singularity.img echo "Hello World"
+cd /opt/singularity_imgs
+sudo singularity build osgeo-singularity.simg /srv/software/eemt/singularity/Singularity 
+```
+
+Test your Singularity installation
+
+```
+singularity exec --home $PWD:/srv --pwd /srv --contain --ipc --pid /opt/singularity_imgs/osgeo-singularity.img echo "Hello World"
 ```
 
 ## A web service for the VM (Java JDK, Opal2, Tomcat, Ant)
@@ -132,7 +154,7 @@ cd /srv
 sudo wget https://sourceforge.net/projects/opaltoolkit/files/opal2-core-java/2.5/opal-ws-2.5.tar.gz
 ```
 
-### Do the following as `eemt`
+### Do the following as `newadmin`
   
 Download the `eemt-opal2.git`
 
@@ -175,7 +197,7 @@ Remove old `git`
 sudo yum remove git
 ```
 
-Install Newest git
+Install latest `git`
 
 ```
 cd /usr/src
