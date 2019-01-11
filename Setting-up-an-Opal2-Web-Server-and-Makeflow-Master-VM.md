@@ -68,7 +68,7 @@ Alternately, you can install Singularity yourself. [Singularity 2.6 install inst
 
 Mats created the [Singularity image](https://github.com/cyverse-gis/eemt/eemt-singularity-dev) using the `Singularity` file and a `.makefile` for the numerous dependencies. The container comes with CCTools, as well as GRASS, GDAL built from source. 
 
-To build from source: 
+Build from source (as `root`): 
 
 ```
 yum install squashfs-tools
@@ -81,12 +81,12 @@ git checkout 2.6.0
 ./autogen.sh
 ./configure --prefix=/usr/local
 make
-sudo make install
+make install
 ```
 
 If you get an error about `sudo` see: https://singularity.lbl.gov/faq#error-running-singularity-with-sudo 
 
-Create a directory for our Singularity image
+Create a directory for downloading a pre-built Singularity image:
 
 ```
 cd /opt
@@ -126,36 +126,44 @@ java --version
 To update Java JDK (JS v1.7.0_141) to the most current (v1.8.131):
 
 ```
+cd /srv/software
 sudo wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u131-b11/d54c1d3a095b4ff2b6607d096fa80163/jdk-8u131-linux-x64.tar.gz
+sudo tar xvzf jdk-8u131-linux-x64.tar.gz
+sudo rm -rf jdk-8u131-linux-x64.tar.gz
 ```
 
-Installing Apache Ant (JS v1.9.6, current v1.10.1)
+Installing Apache Ant (JS v1.9.6, current v1.10.5)
 
 ```
-sudo wget http://mirrors.sonic.net/apache//ant/binaries/apache-ant-1.10.1-bin.tar.xz
-cd /srv
-tar xfv /srv/software/apache-ant-1.10.1-bin.tar.xz
+cd /srv/software
+sudo wget http://mirrors.sonic.net/apache/ant/binaries/apache-ant-1.10.5-bin.tar.xz
+sudo tar xfv /srv/software/apache-ant-1.10.5-bin.tar.xz
+sudo rm -rf apache-ant-1.10.5-bin.tar.xz
 ```
 
 Apache Tomcat (JS v6.0.44, current v8.5.15-deployer)
 
 ```
 cd /srv/software
-sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.15/bin/apache-tomcat-8.5.15.tar.gz
-tar xvzf apache-tomcat-8.5.15.tar.gz
+sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.37/bin/apache-tomcat-8.5.37.tar.gz
+sudo tar xvzf apache-tomcat-8.5.37.tar.gz
+sudo rm -rf apache-tomcat-8.5.37.tar.gz
 ```
 
 ```
 cd /srv/software
-sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.15/bin/apache-tomcat-8.5.15-deployer.tar.gz
-tar xvzf apache-tomcat-8.5.15-deployer.tar.gz
+sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.37/bin/apache-tomcat-8.5.37-deployer.tar.gz
+sudo tar xvzf apache-tomcat-8.5.37-deployer.tar.gz
+sudo rm -rf apache-tomcat-8.5.37-deployer.tar.gz
 ```
 
 Opal2
 
 ```
-cd /srv
+cd /srv/software
 sudo wget https://sourceforge.net/projects/opaltoolkit/files/opal2-core-java/2.5/opal-ws-2.5.tar.gz
+sudo tar xvzf opal-ws-2.5.tar.gz
+sudo rm -rf opal-ws-2.5.tar.gz
 ```
 
 ### Do the following as `newadmin`
@@ -163,15 +171,9 @@ sudo wget https://sourceforge.net/projects/opaltoolkit/files/opal2-core-java/2.5
 Download the `eemt-opal2.git`
 
 ```
-cd /srv
+cd /srv/software
 git clone https://github.com/tyson-swetnam/eemt-opal2.git
-```
-
-```
-cd /srv/eemt-opal2
-```
-
-```
+cd /srv/software/eemt-opal2
 ./reinstall-opal2.sh
 ```
 
@@ -184,46 +186,6 @@ echo 'export ANT_HOME=/srv/apache-ant-1.10.1' >>~/.bashrc
 echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.15' >>~/.bashrc
 echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
 echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
-```
-
-## Do the following as `root`
-
-### Update `git`
-
-```
-sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
-sudo yum install  gcc perl-ExtUtils-MakeMaker
-```
-
-Remove old `git`
-
-```
-sudo yum remove git
-```
-
-Install latest `git`
-
-```
-cd /usr/src
-sudo wget https://www.kernel.org/pub/software/scm/git/git-2.9.4.tar.gz
-sudo tar xzf  git-2.9.4.tar.gz
-```
-
-```
-cd git-2.9.4
-sudo make prefix=/usr/local/git all
-sudo make prefix=/usr/local/git install
-```
-
-```
-echo "export PATH=$PATH:/usr/local/git/bin" >> /etc/bashrc
-source /etc/bashrc
-```
-
-Check `git` version
-
-```
-git --version
 ```
 
 Log into private repo
@@ -291,4 +253,44 @@ If you have to reboot the VM, you'll need to restart Apache
 ```
 cd /srv/apache-tomcat-6.0.44/
 ./startup.sh
+```
+
+# Update Dependencies (troubleshooting)
+
+### Update `git`
+
+```
+sudo yum install curl-devel expat-devel gettext-devel openssl-devel zlib-devel
+sudo yum install  gcc perl-ExtUtils-MakeMaker
+```
+
+Remove old `git`
+
+```
+sudo yum remove git
+```
+
+Install latest `git`
+
+```
+cd /usr/src
+sudo wget https://www.kernel.org/pub/software/scm/git/git-2.9.4.tar.gz
+sudo tar xzf  git-2.9.4.tar.gz
+```
+
+```
+cd git-2.9.4
+sudo make prefix=/usr/local/git all
+sudo make prefix=/usr/local/git install
+```
+
+```
+echo "export PATH=$PATH:/usr/local/git/bin" >> /etc/bashrc
+source /etc/bashrc
+```
+
+Check `git` version
+
+```
+git --version
 ```
