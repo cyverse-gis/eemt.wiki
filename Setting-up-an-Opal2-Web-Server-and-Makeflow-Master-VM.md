@@ -125,11 +125,17 @@ java --version
 
 To update Java JDK (JS v1.7.0_141) to the most current (v1.8.131):
 
+Java must be installed in system wide location, suggest using `/usr`
 ```
 cd /srv/software
-sudo wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u131-b11/d54c1d3a095b4ff2b6607d096fa80163/jdk-8u131-linux-x64.tar.gz
-sudo tar xvzf jdk-8u131-linux-x64.tar.gz
-sudo rm -rf jdk-8u131-linux-x64.tar.gz
+sudo wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" "https://download.oracle.com/otn-pub/java/jdk/8u192-b12/750e1c8617c5452694857ad95c3ee230/jdk-8u192-linux-x64.tar.gz"
+sudo tar xzf jdk-8u192-linux-x64.tar.gz
+cd jdk1.8.0_192/
+sudo alternatives --install /usr/bin/java java /srv/software/jdk1.8.0_192/bin/java 2
+sudo alternatives --config java
+
+cd ..
+sudo rm -rf jdk-8u192-linux-x64.tar.gz
 ```
 
 Installing Apache Ant (JS v1.9.6, current v1.10.5)
@@ -181,9 +187,9 @@ append the `<newadmin>` user's `$HOME/.bashrc` file:
 
 ```
 echo '## opal2 env settings' >>~/.bashrc
-echo 'export JAVA_HOME=/srv/jdk1.8.0_131' >>~/.bashrc
-echo 'export ANT_HOME=/srv/apache-ant-1.10.1' >>~/.bashrc
-echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.15' >>~/.bashrc
+echo 'export JAVA_HOME=/srv/software/jdk1.8.0_192' >>~/.bashrc
+echo 'export ANT_HOME=/srv/apache-ant-1.10.5' >>~/.bashrc
+echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.37' >>~/.bashrc
 echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
 echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
 ```
@@ -192,8 +198,7 @@ Log into private repo
 
 ```
 cd /srv
-
-git clone http://github.com/cyverse-gis/eemt.git
+git clone http://github.com/tyson-swetnam/eemt-opal2.git
 
 ```
   
@@ -211,7 +216,7 @@ git clone http://github.com/cyverse-gis/eemt.git
 ### Start Apache Tomcat
 
 ```
-cd /srv/apache-tomcat-8.5.15/bin/
+cd /srv/apache-tomcat-8.5.37/bin/
 
 ./catalina.sh start
 ```
@@ -254,6 +259,7 @@ If you have to reboot the VM, you'll need to restart Apache
 cd /srv/apache-tomcat-6.0.44/
 ./startup.sh
 ```
+
 
 # Update Dependencies (troubleshooting)
 
