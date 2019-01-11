@@ -71,6 +71,8 @@ Mats created the [Singularity image](https://github.com/cyverse-gis/eemt/eemt-si
 To build from source: 
 
 ```
+yum install squashfs-tools
+
 cd /opt
 git clone https://github.com/sylabs/singularity.git
 cd singularity
@@ -81,6 +83,8 @@ git checkout 2.6.0
 make
 sudo make install
 ```
+
+If you get an error about `sudo` see: https://singularity.lbl.gov/faq#error-running-singularity-with-sudo 
 
 Create a directory for our Singularity image
 
@@ -93,20 +97,20 @@ cd singularity_imgs
 Download the latest Singularity image:
 
 ```
-singularity pull shub://tyson-swetnam/osgeo-singularity:master
+singularity pull shub://cyverse-gis/eemt:master
 ```
 
 Build the Singularity container yourself:
 
 ```
-cd /opt/singularity_imgs
+cd /srv/software/eemt/singularity
 sudo singularity build osgeo-singularity.simg /srv/software/eemt/singularity/Singularity 
 ```
 
 Test your Singularity installation
 
 ```
-singularity exec --home $PWD:/srv --pwd /srv --contain --ipc --pid /opt/singularity_imgs/osgeo-singularity.img echo "Hello World"
+singularity exec --home $PWD:/srv --pwd /srv --contain --ipc --pid /srv/software/eemt/singularity/Singularity.simg echo "Hello World"
 ```
 
 ## A web service for the VM (Java JDK, Opal2, Tomcat, Ant)
