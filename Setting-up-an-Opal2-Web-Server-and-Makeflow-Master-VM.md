@@ -123,7 +123,7 @@ Our [CyVerse Atmosphere Centos v6.8](https://atmo.cyverse.org/application/images
 java --version
 ```
 
-To update Java JDK (JS v1.7.0_141) to the most current (v1.8.131):
+To update Java JDK (JS v1.7.0_141) to the most current (v1.8.192):
 
 Java must be installed in system wide location, suggest using `/usr`
 ```
@@ -147,7 +147,7 @@ sudo tar xfv /srv/software/apache-ant-1.10.5-bin.tar.xz
 sudo rm -rf apache-ant-1.10.5-bin.tar.xz
 ```
 
-Apache Tomcat (JS v6.0.44, current v8.5.15-deployer)
+Apache Tomcat (JS v6.0.44, current v8.5.37-deployer)
 
 ```
 cd /srv/software
