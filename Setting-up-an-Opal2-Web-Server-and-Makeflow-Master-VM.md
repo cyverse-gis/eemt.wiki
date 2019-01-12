@@ -1,20 +1,20 @@
-# Setting up an Atmosphere / Jetstream VM running Opal2 to link to OpenTopography
+# Setting up an Atmosphere / Jetstream VM running Opal2 link to OpenTopography
 
-We are going to launch a small (one core) VM, with a small `/scratch` space and two large attached volumes. This VM serves as a master for jobs running on OpenTopography, and user submitted jobs which target the same Makeflow job name.  
+We are going to launch a small (one core) VM, with a small `/scratch` space and two large attached volumes which hold the results data. This VM serves as a master for coordinating jobs running on Open Science Grid, jobs sent from OpenTopography, and user submitted jobs which target the same Makeflow job name and matching password.  
 
-We utilize  Singularity to run our GIS container.
+We utilize  Singularity to manage our GIS container dependencies.
 
-To coordinate the jobs to OpenTopography we use the [Opal-Toolkit](https://github.com/OpenTopography/Opal-Toolkit) upon which OpenTopography is built. 
+To coordinate jobs to OpenTopography we use the [Opal-Toolkit](https://github.com/OpenTopography/Opal-Toolkit) upon which OpenTopography is built. 
 
-## Creating a new VM on CyVerse Atmosphere or XSEDE Jetstream
+## Create a new VM on CyVerse Atmosphere or XSEDE Jetstream
 
 On CyVerse Atmosphere, [Centos 6.8](https://atmo.cyverse.org/application/images/1384) or [Centos 7.4](https://atmo.cyverse.org/application/images/1542) 
 
-On XSEDE Jetstream, [Centos 6.9](https://use.jetstream-cloud.org/application/images/61)
+On XSEDE Jetstream, [Centos 6.9](https://use.jetstream-cloud.org/application/images/61) or [Centos 7.6](https://use.jetstream-cloud.org/application/images/241)
 
 Select an instance size of "tiny" 1-core or "small" 2-core instance.
 
-Create two large volumes (1-4 TB) and mount the volumes to the running instance. 
+Create two large volumes (1-2 TB each) and mount the volumes to the running instance. These will likely show up as `/vol_b`, `/vol_c`, or `/vol_d`.
 
 Update the instance
 
