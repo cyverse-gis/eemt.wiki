@@ -130,13 +130,11 @@ Java must be installed in system wide location, suggest using `/usr`
 ```
 cd /srv/software
 sudo wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" "https://download.oracle.com/otn-pub/java/jdk/8u192-b12/750e1c8617c5452694857ad95c3ee230/jdk-8u192-linux-x64.tar.gz"
-sudo tar xzf jdk-8u192-linux-x64.tar.gz
-cd jdk1.8.0_192/
-sudo alternatives --install /usr/bin/java java /srv/software/jdk1.8.0_192/bin/java 2
-sudo alternatives --config java
-
 cd ..
-sudo rm -rf jdk-8u192-linux-x64.tar.gz
+sudo tar xzf /srv/software/jdk-8u192-linux-x64.tar.gz
+cd jdk1.8.0_192/
+sudo alternatives --install /usr/bin/java java /srv/jdk1.8.0_192/bin/java 2
+sudo alternatives --config java
 ```
 
 Install Apache Ant (JS v1.9.6, current v1.10.5)
@@ -144,8 +142,8 @@ Install Apache Ant (JS v1.9.6, current v1.10.5)
 ```
 cd /srv/software
 sudo wget http://mirrors.sonic.net/apache/ant/binaries/apache-ant-1.10.5-bin.tar.xz
+cd ..
 sudo tar xfv /srv/software/apache-ant-1.10.5-bin.tar.xz
-sudo rm -rf apache-ant-1.10.5-bin.tar.xz
 ```
 
 Install Apache Tomcat (JS v6.0.44, current v8.5.37-deployer)
@@ -153,15 +151,15 @@ Install Apache Tomcat (JS v6.0.44, current v8.5.37-deployer)
 ```
 cd /srv/software
 sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.37/bin/apache-tomcat-8.5.37.tar.gz
-sudo tar xvzf apache-tomcat-8.5.37.tar.gz
-sudo rm -rf apache-tomcat-8.5.37.tar.gz
+cd ..
+sudo tar xvzf /srv/software/apache-tomcat-8.5.37.tar.gz
 ```
 
 ```
 cd /srv/software
 sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.37/bin/apache-tomcat-8.5.37-deployer.tar.gz
-sudo tar xvzf apache-tomcat-8.5.37-deployer.tar.gz
-sudo rm -rf apache-tomcat-8.5.37-deployer.tar.gz
+cd ..
+sudo tar xvzf /srv/software/apache-tomcat-8.5.37-deployer.tar.gz
 ```
 
 Install Opal2 v2.5
@@ -169,8 +167,8 @@ Install Opal2 v2.5
 ```
 cd /srv/software
 sudo wget https://sourceforge.net/projects/opaltoolkit/files/opal2-core-java/2.5/opal-ws-2.5.tar.gz
-sudo tar xvzf opal-ws-2.5.tar.gz
-sudo rm -rf opal-ws-2.5.tar.gz
+cd ..
+sudo tar xvzf /srv/software/opal-ws-2.5.tar.gz
 ```
 
 ### Start Opal2
@@ -180,9 +178,7 @@ Do the following as the `newadmin`
 Download the `eemt-opal2.git`
 
 ```
-cd /srv/software
-git clone https://github.com/tyson-swetnam/eemt-opal2.git
-cd /srv/software/eemt-opal2
+cd /srv/eemt/opal2-vm
 ./reinstall-opal2.sh
 ```
 
@@ -190,10 +186,10 @@ append the `<newadmin>` user's `$HOME/.bashrc` file:
 
 ```
 echo '## opal2 env settings' >>~/.bashrc
-echo 'export JAVA_HOME=/srv/software/jdk1.8.0_192' >>~/.bashrc
-echo 'export ANT_HOME=/srv/software/apache-ant-1.10.5' >>~/.bashrc
-echo 'export CATALINA_HOME=/srv/software/apache-tomcat-8.5.37' >>~/.bashrc
-echo 'export OPAL_HOME=/srv/software/opal-ws-2.5' >>~/.bashrc
+echo 'export JAVA_HOME=/srv/jdk1.8.0_192' >>~/.bashrc
+echo 'export ANT_HOME=/srv/apache-ant-1.10.5' >>~/.bashrc
+echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.37' >>~/.bashrc
+echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
 echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
 ```
 
