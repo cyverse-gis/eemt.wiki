@@ -1,10 +1,12 @@
-# Set up an Atmosphere / Jetstream VM running Opal2 to link to OpenTopography
+# Setting up an Atmosphere / Jetstream VM running Opal2 to link to OpenTopography
 
-We are going to launch a small (one core) VM, with a large `/scratch` space, to serve as a master for jobs. 
+We are going to launch a small (one core) VM, with a small `/scratch` space and two large attached volumes. This VM serves as a master for jobs running on OpenTopography, and user submitted jobs which target the same Makeflow job name.  
 
-We use Singularity to run the container, as well as an [Opal-Toolkit](https://github.com/OpenTopography/Opal-Toolkit), which coordinates the jobs from OpenTopography.
+We utilize  Singularity to run our GIS container.
 
-## Create a new VM on CyVerse Atmosphere or XSEDE Jetstream
+To coordinate the jobs to OpenTopography we use the [Opal-Toolkit](https://github.com/OpenTopography/Opal-Toolkit) upon which OpenTopography is built. 
+
+## Creating a new VM on CyVerse Atmosphere or XSEDE Jetstream
 
 On CyVerse Atmosphere, [Centos 6.8](https://atmo.cyverse.org/application/images/1384) or [Centos 7.4](https://atmo.cyverse.org/application/images/1542) 
 
@@ -14,13 +16,9 @@ Select an instance size of "tiny" 1-core or "small" 2-core instance.
 
 Create two large volumes (1-4 TB) and mount the volumes to the running instance. 
 
-Bootstrap a new VM:
+### Create a new `admin`
 
-  - Base OS should be CentOS 6.8 or CentOS 7.4
-
-### Create `admin` username
-
-Use a unique name for your new `admin` account
+Use a unique name for your new `admin`
 
 ```
 sudo useradd -m -s /bin/bash <newadmin>
@@ -34,86 +32,29 @@ change `<newadmin>` user password
 sudo passwd <newadmin>
 su <newadmin>
 ```
-### Install Software 
+### Installing Web Services 
 
-Change the ownership of `/srv` and `/opt` to `<newadmin>:root` 
+Change the ownership of `/srv` and `/opt` directories to `<newadmin>:root` 
 
 ```
 sudo chown <newadmin>:root /srv -R
 sudo chown <newadmin>:root /opt -R
 ```
+
+Create folder for holding binary `*.tar.gz` files
+
 ```
 mkdir /srv/software
 cd /srv/software
 ```
 
-Git clone this repository to the space
+Git clone this repository 
 
 ```
-cd /srv/software
+cd /srv
 git clone https://github.com/cyverse-gis/eemt
 ```
-
-### Install Singularity
-
-Featured images on Atmosphere and Jetstream now have an `EZ` installation feature. See [CyVerse Learning Center](https://cyverse-ez-quickstart.readthedocs-hosted.com/en/latest/#ez-install-singularity) for details.
-
-To install Singularity type:
-
-```
-ezs
-```
-
-Alternately, you can install Singularity yourself. [Singularity 2.6 install instructions]([Singularity install instructions](http://singularity.lbl.gov/install-linux))
-
-Build Singularity from source (as `root`): 
-
-```
-yum install squashfs-tools
-
-cd /opt
-git clone https://github.com/sylabs/singularity.git
-cd singularity
-git fetch --all
-git checkout 2.6.0
-./autogen.sh
-./configure --prefix=/usr/local
-make
-make install
-```
-
-If you get an error about `sudo` see: https://singularity.lbl.gov/faq#error-running-singularity-with-sudo 
-
-#### Downloading Singularity images
-
-Create a directory for downloading a pre-built Singularity image:
-
-```
-cd /opt
-sudo mkdir singularity_imgs
-cd singularity_imgs
-```
-
-Download the latest Singularity image:
-
-```
-singularity pull shub://cyverse-gis/eemt:master
-```
-
-#### Build Singularity container locally:
-
-```
-cd /srv/software/eemt/singularity
-sudo singularity build osgeo-singularity.simg /srv/software/eemt/singularity/Singularity 
-```
-
-Test your Singularity installation
-
-```
-singularity exec --home $PWD:/srv --pwd /srv --contain --ipc --pid /srv/software/eemt/singularity/Singularity.simg echo "Hello World"
-```
-
-## Start Opal2 web service 
+## Setting up the Opal2 Web Service
 
 Depends on: Java JDK, Apache Tomcat, Apache Ant
 
@@ -193,24 +134,19 @@ echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
 echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
 ```
 
-Log into private repo
+# Bootstrapping VM
 
 ```
 cd /srv
-git clone http://github.com/tyson-swetnam/eemt-opal2.git
-
+git clone http://github.com/cyverse-gis/eemt
+cd /srv/eemt/opal2-vm
 ```
   
-  - Check out this git repo into /srv/sol-vm
+Run the file `bootstrap.sh`
   
-  ```
-  git status
-  ```
-  -  Run the file `bootstrap.sh`
-  
-  ```
-  ./bootstrap.sh
-  ```
+```
+sudo  ./bootstrap.sh
+```
 
 ### Start Apache Tomcat
 
@@ -259,6 +195,64 @@ cd /srv/apache-tomcat-6.0.44/
 ./startup.sh
 ```
 
+### Install Singularity
+
+Featured images on Atmosphere and Jetstream now have an `EZ` installation feature. See [CyVerse Learning Center](https://cyverse-ez-quickstart.readthedocs-hosted.com/en/latest/#ez-install-singularity) for details.
+
+To install Singularity type:
+
+```
+ezs
+```
+
+Alternately, you can install Singularity yourself. [Singularity 2.6 install instructions]([Singularity install instructions](http://singularity.lbl.gov/install-linux))
+
+Build Singularity from source (as `root`): 
+
+```
+yum install squashfs-tools
+
+cd /opt
+git clone https://github.com/sylabs/singularity.git
+cd singularity
+git fetch --all
+git checkout 2.6.0
+./autogen.sh
+./configure --prefix=/usr/local
+make
+make install
+```
+
+If you get an error about `sudo` see: https://singularity.lbl.gov/faq#error-running-singularity-with-sudo 
+
+#### Downloading Singularity images
+
+Create a directory for downloading a pre-built Singularity image:
+
+```
+cd /opt
+sudo mkdir singularity_imgs
+cd singularity_imgs
+```
+
+Download the latest Singularity image:
+
+```
+singularity pull shub://cyverse-gis/eemt:master
+```
+
+#### Build Singularity container locally:
+
+```
+cd /srv/software/eemt/singularity
+sudo singularity build osgeo-singularity.simg /srv/software/eemt/singularity/Singularity 
+```
+
+Test your Singularity installation
+
+```
+singularity exec --home $PWD:/srv --pwd /srv --contain --ipc --pid /srv/software/eemt/singularity/Singularity.simg echo "Hello World"
+```
 
 # Update Dependencies (troubleshooting)
 
