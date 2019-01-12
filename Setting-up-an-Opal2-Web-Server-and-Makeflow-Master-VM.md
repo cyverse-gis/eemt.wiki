@@ -6,7 +6,7 @@ We use Singularity to run the container, as well as an [Opal-Toolkit](https://gi
 
 ## Create a new VM on CyVerse Atmosphere or XSEDE Jetstream
 
-On CyVerse Atmosphere, [Centos 6.8](https://atmo.cyverse.org/application/images/1384) 
+On CyVerse Atmosphere, [Centos 6.8](https://atmo.cyverse.org/application/images/1384) or [Centos 7.4](https://atmo.cyverse.org/application/images/1542) 
 
 On XSEDE Jetstream, [Centos 6.9](https://use.jetstream-cloud.org/application/images/61)
 
@@ -66,9 +66,7 @@ ezs
 
 Alternately, you can install Singularity yourself. [Singularity 2.6 install instructions]([Singularity install instructions](http://singularity.lbl.gov/install-linux))
 
-Mats created the [Singularity image](https://github.com/cyverse-gis/eemt/eemt-singularity-dev) using the `Singularity` file and a `.makefile` for the numerous dependencies. The container comes with CCTools, as well as GRASS, GDAL built from source. 
-
-Build from source (as `root`): 
+Build Singularity from source (as `root`): 
 
 ```
 yum install squashfs-tools
@@ -86,6 +84,8 @@ make install
 
 If you get an error about `sudo` see: https://singularity.lbl.gov/faq#error-running-singularity-with-sudo 
 
+#### Downloading Singularity images
+
 Create a directory for downloading a pre-built Singularity image:
 
 ```
@@ -100,7 +100,7 @@ Download the latest Singularity image:
 singularity pull shub://cyverse-gis/eemt:master
 ```
 
-Build the Singularity container yourself:
+#### Build Singularity container locally:
 
 ```
 cd /srv/software/eemt/singularity
@@ -113,19 +113,20 @@ Test your Singularity installation
 singularity exec --home $PWD:/srv --pwd /srv --contain --ipc --pid /srv/software/eemt/singularity/Singularity.simg echo "Hello World"
 ```
 
-## A web service for the VM (Java JDK, Opal2, Tomcat, Ant)
+## Start Opal2 web service 
+
+Depends on: Java JDK, Apache Tomcat, Apache Ant
 
 First, check to see if [Java JDK](https://docs.oracle.com/javase/8/docs/technotes/guides/install/linux_jdk.html) is installed, before installing [Apache Ant](http://xmodulo.com/how-to-install-apache-ant-on-centos.html) and [Apache Tomcat](https://tomcat.apache.org/)
-
-Our [CyVerse Atmosphere Centos v6.8](https://atmo.cyverse.org/application/images/1384) VM already has Java JDK v1.7 installed.
 
 ```
 java --version
 ```
 
-To update Java JDK (JS v1.7.0_141) to the most current (v1.8.192):
+To update Java JDK (original JS VM: v1.7.0_141) to the most current (v1.8.192):
 
 Java must be installed in system wide location, suggest using `/usr`
+
 ```
 cd /srv/software
 sudo wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" "https://download.oracle.com/otn-pub/java/jdk/8u192-b12/750e1c8617c5452694857ad95c3ee230/jdk-8u192-linux-x64.tar.gz"
@@ -138,7 +139,7 @@ cd ..
 sudo rm -rf jdk-8u192-linux-x64.tar.gz
 ```
 
-Installing Apache Ant (JS v1.9.6, current v1.10.5)
+Install Apache Ant (JS v1.9.6, current v1.10.5)
 
 ```
 cd /srv/software
@@ -147,7 +148,7 @@ sudo tar xfv /srv/software/apache-ant-1.10.5-bin.tar.xz
 sudo rm -rf apache-ant-1.10.5-bin.tar.xz
 ```
 
-Apache Tomcat (JS v6.0.44, current v8.5.37-deployer)
+Install Apache Tomcat (JS v6.0.44, current v8.5.37-deployer)
 
 ```
 cd /srv/software
@@ -163,7 +164,7 @@ sudo tar xvzf apache-tomcat-8.5.37-deployer.tar.gz
 sudo rm -rf apache-tomcat-8.5.37-deployer.tar.gz
 ```
 
-Opal2
+Install Opal2 v2.5
 
 ```
 cd /srv/software
@@ -172,7 +173,9 @@ sudo tar xvzf opal-ws-2.5.tar.gz
 sudo rm -rf opal-ws-2.5.tar.gz
 ```
 
-### Do the following as `newadmin`
+### Start Opal2
+
+Do the following as the `newadmin`
   
 Download the `eemt-opal2.git`
 
