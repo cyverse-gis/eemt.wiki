@@ -188,9 +188,9 @@ append the `<newadmin>` user's `$HOME/.bashrc` file:
 ```
 echo '## opal2 env settings' >>~/.bashrc
 echo 'export JAVA_HOME=/srv/software/jdk1.8.0_192' >>~/.bashrc
-echo 'export ANT_HOME=/srv/apache-ant-1.10.5' >>~/.bashrc
-echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.37' >>~/.bashrc
-echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
+echo 'export ANT_HOME=/srv/software/apache-ant-1.10.5' >>~/.bashrc
+echo 'export CATALINA_HOME=/srv/software/apache-tomcat-8.5.37' >>~/.bashrc
+echo 'export OPAL_HOME=/srv/software/opal-ws-2.5' >>~/.bashrc
 echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
 ```
 
