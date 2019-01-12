@@ -16,6 +16,12 @@ Select an instance size of "tiny" 1-core or "small" 2-core instance.
 
 Create two large volumes (1-4 TB) and mount the volumes to the running instance. 
 
+Update the instance
+
+```
+sudo yum -y update
+```
+
 ### Create a new `admin`
 
 Use a unique name for your new `admin`
