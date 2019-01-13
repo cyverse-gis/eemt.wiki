@@ -10,7 +10,7 @@ To coordinate jobs to OpenTopography we use the [Opal-Toolkit](https://github.co
 
 On CyVerse Atmosphere, [Centos 7.4](https://atmo.cyverse.org/application/images/1384) or [Centos 7.4](https://atmo.cyverse.org/application/images/1542) 
 
-On XSEDE Jetstream, [Centos 6.9](https://use.jetstream-cloud.org/application/images/61) or [Centos 7.6](https://use.jetstream-cloud.org/application/images/241)
+On XSEDE Jetstream, [Centos 7.6](https://use.jetstream-cloud.org/application/images/61) or [Centos 7.6](https://use.jetstream-cloud.org/application/images/241)
 
 Select an instance size of "tiny" 1-core or "small" 2-core instance.
 
@@ -22,91 +22,11 @@ Update the instance
 sudo yum -y update
 ```
 
-### Create a new `admin`
-
-Use a unique name for your new `admin`
-
-```
-sudo useradd -m -s /bin/bash <newadmin>
-
-sudo usermod -aG users <newadmin>
-```
-
-change `<newadmin>` user password
-
-```
-sudo passwd <newadmin>
-su <newadmin>
-```
-### Installing Web Services 
-
-Change the ownership of `/srv/softare` and `/opt` directories to `<newadmin>:root` 
-
-```
-sudo mkdir -p /srv/software
-sudo chown <newadmin>:root /srv/software -R
-sudo chown <newadmin>:root /opt -R
-```
-
 Git clone this repository 
 
 ```
 cd /srv
 git clone https://github.com/cyverse-gis/eemt.git
-```
-## Setting up the Opal2 Web Service
-
-Depends on: Java JDK, Apache Tomcat, Apache Ant
-
-First, install Java 1.8 and Ant, before installing [Apache Ant](http://xmodulo.com/how-to-install-apache-ant-on-centos.html) and [Apache Tomcat](https://tomcat.apache.org/)
-
-```
-yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel ant
-```
-
-Install Apache Tomcat (JS v6.0.44, current v8.5.37-deployer)
-
-```
-cd /srv/software
-sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.37/bin/apache-tomcat-8.5.37.tar.gz
-cd ..
-sudo tar xvzf /srv/software/apache-tomcat-8.5.37.tar.gz
-```
-
-```
-cd /srv/software
-sudo wget https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.37/bin/apache-tomcat-8.5.37-deployer.tar.gz
-cd ..
-sudo tar xvzf /srv/software/apache-tomcat-8.5.37-deployer.tar.gz
-```
-
-Install Opal2 v2.5
-
-```
-cd /srv/software
-sudo wget https://sourceforge.net/projects/opaltoolkit/files/opal2-core-java/2.5/opal-ws-2.5.tar.gz
-cd ..
-sudo tar xvzf /srv/software/opal-ws-2.5.tar.gz
-```
-
-### Reinstall Opal2
-
-Do the following as the `newadmin`
-  
-```
-cd /srv/eemt/opal2-vm
-./reinstall-opal2.sh
-```
-
-append the `<newadmin>` user's `$HOME/.bashrc` file:
-
-```
-echo '## opal2 env settings' >>~/.bashrc
-echo 'export JAVA_HOME=/srv/jdk1.8.0_192' >>~/.bashrc
-echo 'export ANT_HOME=/srv/apache-ant-1.10.5' >>~/.bashrc
-echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.37' >>~/.bashrc
-echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
-echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
 ```
 
 # Bootstrapping VM
@@ -120,8 +40,19 @@ cd /srv/eemt/opal2-vm
 Run the file `bootstrap.sh`
   
 ```
-sudo  ./bootstrap.sh
+./bootstrap.sh
 ```
+
+
+```
+echo '## opal2 env settings' >>~/.bashrc
+echo 'export JAVA_HOME=/srv/jdk1.8.0_192' >>~/.bashrc
+echo 'export ANT_HOME=/srv/apache-ant-1.10.5' >>~/.bashrc
+echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.37' >>~/.bashrc
+echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
+echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
+```
+
 
 ### Start Apache Tomcat
 
