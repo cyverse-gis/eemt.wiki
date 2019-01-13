@@ -53,6 +53,10 @@ echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
 echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
 ```
 
+```
+~eemt/.eemt-makeflow-password
+```
+
 
 ### Start Apache Tomcat
 
