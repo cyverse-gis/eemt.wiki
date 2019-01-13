@@ -8,7 +8,7 @@ To coordinate jobs to OpenTopography we use the [Opal-Toolkit](https://github.co
 
 ## Create a new VM on CyVerse Atmosphere or XSEDE Jetstream
 
-On CyVerse Atmosphere, [Centos 6.8](https://atmo.cyverse.org/application/images/1384) or [Centos 7.4](https://atmo.cyverse.org/application/images/1542) 
+On CyVerse Atmosphere, [Centos 7.4](https://atmo.cyverse.org/application/images/1384) or [Centos 7.4](https://atmo.cyverse.org/application/images/1542) 
 
 On XSEDE Jetstream, [Centos 6.9](https://use.jetstream-cloud.org/application/images/61) or [Centos 7.6](https://use.jetstream-cloud.org/application/images/241)
 
@@ -40,57 +40,28 @@ su <newadmin>
 ```
 ### Installing Web Services 
 
-Change the ownership of `/srv` and `/opt` directories to `<newadmin>:root` 
+Change the ownership of `/srv/softare` and `/opt` directories to `<newadmin>:root` 
 
 ```
-sudo chown <newadmin>:root /srv -R
+sudo mkdir -p /srv/software
+sudo chown <newadmin>:root /srv/software -R
 sudo chown <newadmin>:root /opt -R
-```
-
-Create folder for holding binary `*.tar.gz` files
-
-```
-mkdir /srv/software
-cd /srv/software
 ```
 
 Git clone this repository 
 
 ```
 cd /srv
-git clone https://github.com/cyverse-gis/eemt
+git clone https://github.com/cyverse-gis/eemt.git
 ```
 ## Setting up the Opal2 Web Service
 
 Depends on: Java JDK, Apache Tomcat, Apache Ant
 
-First, check to see if [Java JDK](https://docs.oracle.com/javase/8/docs/technotes/guides/install/linux_jdk.html) is installed, before installing [Apache Ant](http://xmodulo.com/how-to-install-apache-ant-on-centos.html) and [Apache Tomcat](https://tomcat.apache.org/)
+First, install Java 1.8 and Ant, before installing [Apache Ant](http://xmodulo.com/how-to-install-apache-ant-on-centos.html) and [Apache Tomcat](https://tomcat.apache.org/)
 
 ```
-java --version
-```
-
-To update Java JDK (original JS VM: v1.7.0_141) to the most current (v1.8.192):
-
-Java must be installed in system wide location, suggest using `/usr`
-
-```
-cd /srv/software
-sudo wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" "https://download.oracle.com/otn-pub/java/jdk/8u192-b12/750e1c8617c5452694857ad95c3ee230/jdk-8u192-linux-x64.tar.gz"
-cd ..
-sudo tar xzf /srv/software/jdk-8u192-linux-x64.tar.gz
-cd jdk1.8.0_192/
-sudo alternatives --install /usr/bin/java java /srv/jdk1.8.0_192/bin/java 2
-sudo alternatives --config java
-```
-
-Install Apache Ant (JS v1.9.6, current v1.10.5)
-
-```
-cd /srv/software
-sudo wget http://mirrors.sonic.net/apache/ant/binaries/apache-ant-1.10.5-bin.tar.xz
-cd ..
-sudo tar xfv /srv/software/apache-ant-1.10.5-bin.tar.xz
+yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel ant
 ```
 
 Install Apache Tomcat (JS v6.0.44, current v8.5.37-deployer)
@@ -118,12 +89,10 @@ cd ..
 sudo tar xvzf /srv/software/opal-ws-2.5.tar.gz
 ```
 
-### Start Opal2
+### Reinstall Opal2
 
 Do the following as the `newadmin`
   
-Download the `eemt-opal2.git`
-
 ```
 cd /srv/eemt/opal2-vm
 ./reinstall-opal2.sh
