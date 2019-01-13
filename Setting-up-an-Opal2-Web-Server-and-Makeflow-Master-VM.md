@@ -43,66 +43,21 @@ Run the file `bootstrap.sh`
 ./bootstrap.sh
 ```
 
-
-```
-echo '## opal2 env settings' >>~/.bashrc
-echo 'export JAVA_HOME=/srv/jdk1.8.0_192' >>~/.bashrc
-echo 'export ANT_HOME=/srv/apache-ant-1.10.5' >>~/.bashrc
-echo 'export CATALINA_HOME=/srv/apache-tomcat-8.5.37' >>~/.bashrc
-echo 'export OPAL_HOME=/srv/opal-ws-2.5' >>~/.bashrc
-echo 'export PATH=$ANT_HOME/bin:$JAVA_HOME/bin:$PATH' >>~/.bashrc
-```
+Create a file under the `eemt` account with the current MakeFlow password:
 
 ```
 ~eemt/.eemt-makeflow-password
 ```
 
-
-### Start Apache Tomcat
-
-```
-cd /srv/apache-tomcat-8.5.37/bin/
-
-./catalina.sh start
-```
-### Add EEMT services
-
-To add the EEMT workflows to Opal2:
-
-```
-cd /srv/eemt-opal2
-./eemtws.sh install
-```
-
 ### Set Opal2 to the new IP
 
-Make sure to update the `opal.properties`:
-
-edit `/srv/eemt-opal2/src/opal2/opal.properties`
-
-edit `apache-tomcat-6.0.44/webapps/opal2/WEB-INF/classes/opal.properties`
-
-change the IP address to the VM: 
-
-```
-PUBLIC_IP=http://$(curl -s https://4.ifcfg.me/):8080
-echo $PUBLIC_IP | sed -i '3s/.*/PUBLIC_IP/' /srv/eemt-opal2/src/opal2/opal.properties 
-```
-
-## Deleting old jobs after a designated period of time 
-
-Create a file called `tmpwatch` in the `/etc/cron.d/` directory
-
-```
-0 3 * * *  root  tmpwatch 168 /vol_b/eemtws-jobs/ >/dev/null 2>&1
-```
+Make sure to update the `opal2-vm/salt/opal2/opal.properties` file.
 
 ## Restarting Apache 
-If you have to reboot the VM, you'll need to restart Apache
+If you have to reboot the VM, you might need to restart Apache (as the `eemt` user)
 
 ```
-cd /srv/apache-tomcat-6.0.44/
-./startup.sh
+/srv/tomcat/bin/catalina.sh start
 ```
 
 # Install Singularity
