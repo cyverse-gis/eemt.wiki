@@ -201,7 +201,7 @@ cd /srv/apache-tomcat-6.0.44/
 ./startup.sh
 ```
 
-### Install Singularity
+# Install Singularity
 
 Featured images on Atmosphere and Jetstream now have an `EZ` installation feature. See [CyVerse Learning Center](https://cyverse-ez-quickstart.readthedocs-hosted.com/en/latest/#ez-install-singularity) for details.
 
