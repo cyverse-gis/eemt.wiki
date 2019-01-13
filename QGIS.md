@@ -1,16 +1,25 @@
 # Singularity
 
-You can run QGIS and GRASS from the Singularity container
+You can download and run QGIS or GRASS from Singularity Hub
 
 ```
-singularity exec shub://tyson-swetnam/osgeo-singularity qgis
+singularity pull osgeo.simg shub://tyson-swetnam/osgeo-singularity
+singularity exec osgeo.simg qgis
+```
+
+# Docker XFCE Desktop
+
+You can also download and run a Linux Ubuntu 18.04 Docker container with everything built into it!
+
+```
+docker pull tswetnam/ubuntu18-xfce-osgeo:0.0.9
 ```
 
 # Rendering output data
 
 I wanted to create an animation of the outputs from the daily data.
 
-In QGIS I loaded all of the `/global/daily/` 1-365 rasters.
+In QGIS I loaded all of the `/global/daily/` 1 to 365 rasters.
 
 I changed the color ramp to a pseudo-color shade. 
 
