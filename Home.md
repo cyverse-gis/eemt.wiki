@@ -1,16 +1,16 @@
 # Background 
 
-This workflow tool was originally developed in 2014 at the University Arizona by undergraduate and graduate students of [Applied Concepts in Cyberinfrastructure (ACIC)](https://pods.iplantcollaborative.org/wiki/display/ACIC/Input+from+End+User+%28Customer%29+for+product). The students worked with a project client, Dr. Tyson Lee Swetnam, then a post-doc, who had conceived the idea as related to a research paper he was collaborating on at the time: [Rasmussen et al. 2015](https://swes.cals.arizona.edu/chorover_lab/pdf_papers/Rasmussen_etal_2015.pdf). The semester long project resulted in a parallel workflow tool run on the University's high performance computing (HPC) system. 
+This workflow tool was originally developed in 2014 at the University Arizona by undergraduate and graduate students of [Applied Concepts in Cyberinfrastructure (ACIC)](https://pods.iplantcollaborative.org/wiki/display/ACIC/Input+from+End+User+%28Customer%29+for+product). The students worked with a project client, Dr. Tyson Lee Swetnam, then a post-doc, who had conceived the idea as related to a research paper he was collaborating on at the time: [Rasmussen et al. 2015](https://swes.cals.arizona.edu/chorover_lab/pdf_papers/Rasmussen_etal_2015.pdf). The semester long project resulted in a parallel workflow tool run on the University's high performance computing (HPC) system. The group also worked with CyVerse (formerly iPlantCollaborative) to host the code and class wiki.
 
 In 2015 the project received an Extreme Science and Engineering Discovery Environment ([XSEDE](https://www.xsede.org/)) Extended Collaborative Support (ECS) start-up allocation. That effort is described in [Swetnam et al. (2016)](http://dl.acm.org/citation.cfm?id=2949573). 
 
 The XSEDE start-up allocation was followed by a research allocation on [SDSC Comet](http://www.sdsc.edu/support/user_guides/comet.html) and the [Open Science Grid](http://opensciencegrid.org/). The result of that effort is a publically available tool using the (now containerized) workflow, which is deployed on [OpenTopography.org](http://opentopo.sdsc.edu/raster?opentopoID=OTALOS.082017.4326.1#panel_sol). 
 
-The workflow is containerized and can be run on local machines (laptops, desktops, clusters), cloud, or HPC/HTC using [Singularity](http://singularity.lbl.gov/) and [Docker]().
+The workflow is containerized and can be run on local machines (laptops, desktops, clusters), cloud, or HPC/HTC using [Singularity](http://singularity.lbl.gov/) and [Docker](http://docker.com).
 
 ## Sol
 
-The student's called their project "Sol", for the solar radiation they were calculating, and we continue to use that naming scheme here in the repository. The `/sol` scripting calculates daily and monthly global irradiation and hours of sun.
+The student's called their project "Sol", for the solar radiation they were calculating, and we continue to use that naming scheme here in the repository. The `/cyverse-gis/eemt/sol` scripting calculates daily and monthly global irradiation and hours of sun.
 
 ## EEMT
 
@@ -22,7 +22,7 @@ Effective Energy and Mass Transfer (EEMT) is a representation of environmental e
 
 # Contents
 
-This Github repository consists of (1) an [Opal2](/opal2-vm) virtual machine deployment script for running jobs on the OpenTopography, (2) a [Singularity](../singularity) recipe file which is hosted on [Singularity Hub](https://singularity-hub.org/), (3) [provisioning scripts](/provisioning) for running the workflow on cloud [Jetstream](https://jetstream-cloud.org/), and the [Open Science Grid](http://opensciencegrid.org/) HTC, (4) scripts for running [Sol](/sol) with [Makeflow](https://ccl.cse.nd.edu/software/makeflow/), and (5) scripts for calculating [EEMT](/eemt) with Makeflow. 
+This Github repository consists of (1) an [Opal2](/cyverse-gis/eemt/opal2-vm) virtual machine deployment script for running jobs on the OpenTopography, (2) a [Singularity](/cyverse-gis/eemt/singularity) recipe file which is hosted on [Singularity Hub](https://singularity-hub.org/), (3) [provisioning scripts](/provisioning) for running the workflow on cloud [Jetstream](https://jetstream-cloud.org/), and the [Open Science Grid](http://opensciencegrid.org/) HTC, (4) scripts for running [Sol](/cyverse-gis/eemt/sol) with [Makeflow](https://ccl.cse.nd.edu/software/makeflow/), and (5) scripts for calculating [EEMT](/cyverse-gis/eemt/eemt) with Makeflow. 
 
 ## Workflow 
 
