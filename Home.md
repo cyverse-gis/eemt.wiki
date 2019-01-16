@@ -22,7 +22,7 @@ Effective Energy and Mass Transfer (EEMT) is a representation of environmental e
 
 # Contents
 
-This Github repository consists of (1) an [Opal2](../opal2-vm) virtual machine deployment script for running jobs on the OpenTopography, (2) a [Singularity](../singularity) recipe file which is hosted on [Singularity Hub](https://singularity-hub.org/), (3) [provisioning scripts](../provisioning) for running the workflow on cloud [Jetstream](https://jetstream-cloud.org/), and the [Open Science Grid](http://opensciencegrid.org/) HTC, (4) scripts for running [Sol](../sol) with [Makeflow](https://ccl.cse.nd.edu/software/makeflow/), and (5) scripts for calculating [EEMT](../eemt) with Makeflow. 
+This Github repository consists of (1) an [Opal2](/opal2-vm) virtual machine deployment script for running jobs on the OpenTopography, (2) a [Singularity](../singularity) recipe file which is hosted on [Singularity Hub](https://singularity-hub.org/), (3) [provisioning scripts](/provisioning) for running the workflow on cloud [Jetstream](https://jetstream-cloud.org/), and the [Open Science Grid](http://opensciencegrid.org/) HTC, (4) scripts for running [Sol](/sol) with [Makeflow](https://ccl.cse.nd.edu/software/makeflow/), and (5) scripts for calculating [EEMT](/eemt) with Makeflow. 
 
 ## Workflow 
 
