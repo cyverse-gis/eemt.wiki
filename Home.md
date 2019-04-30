@@ -70,20 +70,6 @@ singularity exec shub://tyson-swetnam/osgeo-singularity qgis
 
 Climate data are available from numerous organizations, e.g. [Daymet, WorldClim, Chelsa](https://github.com/cyverse-gis/eemt/wiki/Climate-Data). These data are used in the EEMT calculation.
 
-## Opal2 Virtual Machine Setup
-
-[Instructions](../wiki/Opal2-Setup)
-
-## Running the scripts on University of Arizona HPC
-
-[UA HPC Documentation](https://docs.hpc.arizona.edu/display/UAHPC/HPC+Documentation)
-
-[Instructions](../wiki/Setting-up-University-of-Arizona-HPC)
-
-## Running the scripts on XSEDE HPC
-
-[Instructions](../wiki/Running-on-OSG-and-SDSC-Comet)
-
 # License & Acknowledgments
 
 All of the GIS software used by the scripts are open-source. Most are licensed under the GNU General Public License. 
