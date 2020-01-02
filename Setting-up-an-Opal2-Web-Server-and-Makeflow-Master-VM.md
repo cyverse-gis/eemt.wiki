@@ -38,6 +38,18 @@ cd /srv/eemt/opal2-vm
 ```
   
 Run the file `bootstrap.sh`
+
+Install Salt https://repo.saltstack.com/#rhel
+
+```
+sudo yum install https://repo.saltstack.com/py3/redhat/salt-py3-repo-latest.el7.noarch.rpm
+sudo yum install salt-master
+sudo yum install salt-minion
+sudo yum install salt-ssh
+sudo yum install salt-syndic
+sudo yum install salt-cloud
+sudo yum install salt-api
+```
   
 ```
 ./bootstrap.sh
