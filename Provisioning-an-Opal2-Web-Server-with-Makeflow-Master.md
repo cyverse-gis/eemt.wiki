@@ -1,8 +1,8 @@
 # Setting up an Atmosphere / Jetstream VM running Opal2 link to OpenTopography
 
-We are going to launch a small (one core) VM, with a small `/scratch` space and two large attached volumes which hold the results data. This VM serves as a master for coordinating jobs running on Open Science Grid, jobs sent from OpenTopography, and user submitted jobs which target the same Makeflow job name and matching password.  
+We are going to launch a small (two core) VM, with `/scratch` space on two attached volumes. The cpu will handle the jobs, and the volumes will hold the results data temporarily. Our VM serves as a 'master' for coordinating jobs sent from OpenTopography jobs running on Open Science Grid. It can also handle user submitted jobs which target the same Makeflow job name and matching password.  
 
-We utilize  Singularity to manage our GIS container dependencies.
+[Singularity](https://singularity.lbl.gov/) manages our container dependencies.
 
 To coordinate jobs to OpenTopography we use the [Opal-Toolkit](https://github.com/OpenTopography/Opal-Toolkit) upon which OpenTopography is built. 
 
