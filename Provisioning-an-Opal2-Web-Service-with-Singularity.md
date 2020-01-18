@@ -105,11 +105,17 @@ cd /srv/eemt/opal2-vm
 
 ### Set the new IP to match the `opal2.properties` file
 
-Make sure to update the `/srv/eemt/opal2-vm/salt/opal2/opal.properties` file.
+Make sure to update the `opal.properties` file. There are several on the VM (in the repo, and in the deployed opal2 folder) to find them:
+
+```
+find /srv -name opal.properties
+```
+
+Then edit each `HOSTNAME` with the appropriate public IP address of the VM
 
 ## Restarting Apache 
 
-If you have to reboot the VM, you might need to restart Apache (as the `eemt` user)
+If you have to reboot the VM, you might need to restart Apache (do so as the `eemt` user)
 
 ```
 /srv/tomcat/bin/catalina.sh start
