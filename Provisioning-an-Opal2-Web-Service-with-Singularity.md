@@ -18,6 +18,8 @@ Create two large volumes (1-2 TB each) and mount the volumes to the running inst
 
 Use these instructions for [mounting a volume in Centos](http://www.darwinbiler.com/openstack-creating-and-attaching-a-volume-into-an-instance/)
 
+Note: if you are running an OpenStack instance, make sure to add the appropriate ports for Tomcat (80,8080) and Makeflow (20000-24000) to the Security group.
+
 # First time setup of VM
 
 ## 1 System updates 
@@ -100,7 +102,13 @@ Mats has created a Salt provisioning script in this repository that will install
 
 ```
 cd /srv/eemt/opal2-vm
-./bootstrap.sh
+sudo ./bootstrap.sh
+```
+
+If you have additional problems, try reinstalling everything:
+
+```
+./srv/eemt/opal2-vm/salt/opal2/redeploy-opal2
 ```
 
 ### Set the new IP to match the `opal2.properties` file
